@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "imagineart": {
+      "type": "http",
+      "url": "https://mcp.imagine.art"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "name": "imagineart",
+  "version": "0.1.0",
+  "description": "ImagineArt skills for social content, ads, brand kits, AI-answer visibility, quick edits, stories, short dramas, animation, music and voice, explainers, video remixes and flow canvases.",
+  "author": {
+    "name": "ImagineArt",
+    "email": "support@imagine.art",
+    "url": "https://www.imagine.art/?ref=github-skills"
+  },
+  "homepage": "https://www.imagine.art/mcp?ref=github-skills",
+  "repository": "https://github.com/imagine-art/skills",
+  "license": "MIT",
+  "keywords": [
+    "imagineart",
+    "image-generation",
+    "video-generation",
+    "ai-image",
+    "ai-video",
+    "social-media",
+    "ads",
+    "ugc",
+    "brand-kit",
+    "short-drama",
+    "storyboard",
+    "animation",
+    "music-generation",
+    "voiceover",
+    "explainer",
+    "mcp"
+  ]
+}

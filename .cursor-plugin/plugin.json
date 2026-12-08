@@ -1,0 +1,31 @@
+{
+  "$schema": "https://cursor.com/schemas/cursor-plugin/plugin.json",
+  "name": "imagineart",
+  "displayName": "ImagineArt",
+  "version": "0.1.0",
+  "description": "Social content, ads, brand kits, AI-answer visibility, quick edits, stories, short dramas, animation, music and voice, explainers, video remixes and flow canvases via the ImagineArt MCP.",
+  "author": {
+    "name": "ImagineArt",
+    "email": "support@imagine.art"
+  },
+  "publisher": "ImagineArt",
+  "homepage": "https://www.imagine.art/mcp?ref=github-skills",
+  "repository": "https://github.com/imagine-art/skills",
+  "license": "MIT",
+  "category": "ai-content",
+  "keywords": [
+    "imagineart",
+    "image-generation",
+    "video-generation",
+    "ai-image",
+    "ai-video",
+    "social-media",
+    "ads",
+    "brand-kit",
+    "short-drama",
+    "animation",
+    "explainer",
+    "mcp"
+  ],
+  "logo": "assets/logo.png"
+}

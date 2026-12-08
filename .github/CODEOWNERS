@@ -1,0 +1,26 @@
+# CODEOWNERS for imagine-art/skills
+#
+# These owners are auto-requested for review on PRs touching the matching paths.
+# See https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-security/customizing-your-repository/about-code-owners
+
+# Default — every PR
+*                                       @saadhtiwana @ahmed-imagine
+
+# Skills
+/skills/                                @saadhtiwana @ahmed-imagine
+
+# Plugin manifests and distribution
+/.claude-plugin/                        @saadhtiwana @ahmed-imagine
+/.codex-plugin/                         @saadhtiwana @ahmed-imagine
+/.cursor-plugin/                        @saadhtiwana @ahmed-imagine
+/.mcp.json                              @saadhtiwana @ahmed-imagine
+/mcp.json                               @saadhtiwana @ahmed-imagine
+
+# CI and release automation
+/.github/                               @saadhtiwana @ahmed-imagine
+
+# Top-level docs
+/README.md                              @saadhtiwana @ahmed-imagine
+/INSTALL.md                             @saadhtiwana @ahmed-imagine
+/INSTALL_FOR_AGENTS.md                  @saadhtiwana @ahmed-imagine
+/CONTRIBUTING.md                        @saadhtiwana @ahmed-imagine

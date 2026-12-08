@@ -1,0 +1,31 @@
+{
+  "name": "imagine-art",
+  "owner": {
+    "name": "ImagineArt",
+    "url": "https://www.imagine.art/?ref=github-skills"
+  },
+  "plugins": [
+    {
+      "name": "imagineart",
+      "source": "./",
+      "description": "Social content, ads, brand kits, AI-answer visibility, quick edits, stories, short dramas, animation, music and voice, explainers, video remixes and flow canvases, made with the ImagineArt MCP.",
+      "version": "0.1.0",
+      "skills": [
+        "./skills/social-plan",
+        "./skills/social",
+        "./skills/ads-strategy",
+        "./skills/ads-create",
+        "./skills/brand-kit",
+        "./skills/brand-visibility",
+        "./skills/make-asset",
+        "./skills/story",
+        "./skills/short-drama",
+        "./skills/animation",
+        "./skills/sound",
+        "./skills/explain",
+        "./skills/sabre",
+        "./skills/canvas"
+      ]
+    }
+  ]
+}

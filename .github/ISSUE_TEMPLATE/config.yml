@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: ImagineArt MCP
+    url: https://www.imagine.art/mcp?ref=github-skills
+    about: What the ImagineArt MCP does and how to connect it
+  - name: ImagineArt CLI repository
+    url: https://github.com/imagine-art/cli
+    about: Issues with the CLI itself (install, sign-in, network)
+  - name: ImagineArt API platform
+    url: https://platform.imagine.art/?ref=github-skills
+    about: API reference, keys and platform documentation

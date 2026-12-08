@@ -1,0 +1,122 @@
+# ImagineArt Skills: AI image, video, ads and music skills for Claude, Codex and Cursor
+
+[![Install in Claude](https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
+[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](./VERSION)
+[![Skills](https://img.shields.io/badge/skills-14-blueviolet.svg)](#skills)
+
+AI agent skills for social content, ads, brand kits, stories, short dramas, animation, music and explainers, made with [ImagineArt](https://www.imagine.art/?ref=github-skills) (Imagine Art) through the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills). Works with Claude, Claude Code, Codex, Cursor and other agents that load Markdown skills.
+
+<!-- DEMO GIF: add assets/demo.gif (under 2 MB, 8 to 15 seconds) here: ![ImagineArt Skills demo](./assets/demo.gif) -->
+
+## What is this?
+
+ImagineArt Skills is the official skill pack for the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills) (`https://mcp.imagine.art`). Each skill tells your agent how to do one creative job well: plan first, show the cost, then generate images, videos, music and voice in your ImagineArt account. Nothing is posted anywhere; you get the files.
+
+## Quickstart
+
+1. Click **Install in Claude** above, or in Claude Code run `/plugin marketplace add imagine-art/skills` then `/plugin install imagineart@imagine-art`.
+2. Sign in to ImagineArt when asked (in Claude Code, run `/mcp`).
+3. Make your first render:
+
+```
+/imagineart:make-asset make a thumbnail for my video about sourdough starters
+```
+
+The agent shows the plan and the credit cost, then makes the image once you say yes.
+
+## Install
+
+```
+/plugin marketplace add imagine-art/skills
+```
+
+```bash
+npx skills add imagine-art/skills
+```
+
+**Claude (claude.ai and desktop):** click **Install in Claude** above.
+
+**Claude Code:**
+
+```
+/plugin marketplace add imagine-art/skills
+/plugin install imagineart@imagine-art
+```
+
+The plugin connects the ImagineArt MCP. Run `/mcp` and sign in to ImagineArt the first time.
+
+**Codex:**
+
+```bash
+codex mcp add imagineart --url https://mcp.imagine.art
+npx skills add imagine-art/skills
+```
+
+**Cursor:** add the server to `~/.cursor/mcp.json`, then install the skills.
+
+```json
+{
+  "mcpServers": {
+    "imagineart": {
+      "type": "http",
+      "url": "https://mcp.imagine.art"
+    }
+  }
+}
+```
+
+```bash
+npx skills add imagine-art/skills
+```
+
+Sign in to ImagineArt when your agent first connects. More options, including the `./setup` script, in [INSTALL.md](./INSTALL.md). Agent-driven install (paste into your agent): [INSTALL_FOR_AGENTS.md](./INSTALL_FOR_AGENTS.md). End-to-end recipes: [COOKBOOK.md](./COOKBOOK.md).
+
+## Skills
+
+| Skill | Invoke (Claude Code) | Description |
+|---|---|---|
+| [`social-plan`](./skills/social-plan) | `/imagineart:social-plan` | A content plan and calendar with week 1 made in ImagineArt, or a review of what performed and a critique of a draft. |
+| [`social`](./skills/social) | `/imagineart:social` | One post with caption and image, a carousel, or a reel, TikTok or Short with script, clips, music and captions. |
+| [`ads-strategy`](./skills/ads-strategy) | `/imagineart:ads-strategy` | Targets from margin, budget split and tests sized before launch, or an account audit: structure, waste, tracking and what to cut. |
+| [`ads-create`](./skills/ads-create) | `/imagineart:ads-create` | Ad concepts, copy and finished video and static ads, a product shot set from one photo, or which ads win and variants of the winner. |
+| [`brand-kit`](./skills/brand-kit) | `/imagineart:brand-kit` | Voice, contrast-checked palette, logo and a prompt block every visual reuses. |
+| [`brand-visibility`](./skills/brand-visibility) | `/imagineart:brand-visibility` | How often AI answers name you and what they cite, then the fixes: crawler access, quotable pages and off-site mentions. |
+| [`make-asset`](./skills/make-asset) | `/imagineart:make-asset` | Edit, restyle or recreate a photo, edit a video, animate a photo, talking avatar, poster or book cover, product or food photo, POV walkthrough, logo, thumbnail, interior, drone, jewelry or cooking video. |
+| [`story`](./skills/story) | `/imagineart:story` | A story bible and character sheets or turnarounds, scenes and episodes shot as clips with the same characters, or a picture book or comic. |
+| [`short-drama`](./skills/short-drama) | `/imagineart:short-drama` | A vertical short drama series: the premise engine, cast and season arc, then each episode beat-sheeted, shot and captioned with the same cast. |
+| [`animation`](./skills/animation) | `/imagineart:animation` | Animate a photo, make a motion design film for a product or brand, put a person into a reference clip, make a still speak, or reveal a logo or product. |
+| [`sound`](./skills/sound) | `/imagineart:sound` | A soundtrack timed to a video, a song with lyrics, or a voiceover in a chosen voice. |
+| [`explain`](./skills/explain) | `/imagineart:explain` | An infographic, a diagram, a deck's visuals, a lesson or a narrated explainer video, with exact labels and checked facts. |
+| [`sabre`](./skills/sabre) | `/imagineart:sabre` | A new edit in a reference video's style, starring the user or their product. |
+| [`canvas`](./skills/canvas) | `/imagineart:canvas` | Start the canvas runtime with a pickup code, read a flow page as JSON and change it with batches of node and edge operations. |
+
+The skills chain: `brand-kit` writes the brand prompt block that `social`, `social-plan`, `ads-create` and `make-asset` reuse in every prompt. `story` builds the bible that `short-drama` shoots from. `sound` scores what `story`, `explain` and `social` make.
+
+## Quick reference
+
+| What you want | Skill |
+|---|---|
+| A month of posts, planned and made | `social-plan` |
+| One post, carousel or reel | `social` |
+| Video or static ads for a product | `ads-create` |
+| Budgets, tests or an ad account audit | `ads-strategy` |
+| A logo, palette and brand voice | `brand-kit` |
+| To show up in ChatGPT, Perplexity and Google AI answers | `brand-visibility` |
+| A quick edit, thumbnail, poster, product photo or talking avatar | `make-asset` |
+| A film, storyboard or picture book with consistent characters | `story` |
+| A vertical short drama series | `short-drama` |
+| A photo brought to life, or a logo reveal | `animation` |
+| Music, a song or a voiceover | `sound` |
+| An infographic, diagram, deck visuals or explainer video | `explain` |
+| A trending edit remade with you in it | `sabre` |
+| An agent working on your ImagineArt flow canvas | `canvas` |
+
+## Related projects
+
+- [ImagineArt CLI](https://github.com/imagine-art/cli): `npx imagineart`
+- [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills)
+
+## License
+
+MIT, see [LICENSE](./LICENSE).

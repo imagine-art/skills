@@ -1,0 +1,52 @@
+{
+  "name": "imagineart",
+  "version": "0.1.0",
+  "description": "Social content, ads, brand kits, AI-answer visibility, quick edits, stories, short dramas, animation, music and voice, explainers, video remixes and flow canvases via the ImagineArt MCP.",
+  "author": {
+    "name": "ImagineArt",
+    "email": "support@imagine.art",
+    "url": "https://www.imagine.art/?ref=github-skills"
+  },
+  "homepage": "https://www.imagine.art/mcp?ref=github-skills",
+  "repository": "https://github.com/imagine-art/skills",
+  "license": "MIT",
+  "keywords": [
+    "imagineart",
+    "image-generation",
+    "video-generation",
+    "social-media",
+    "ads",
+    "brand-kit",
+    "short-drama",
+    "animation",
+    "music-generation",
+    "explainer",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./.mcp.json",
+  "interface": {
+    "displayName": "ImagineArt",
+    "shortDescription": "Plan and make images, videos, music and ads with ImagineArt",
+    "longDescription": "ImagineArt Skills turn Codex into a creative production agent. Plan a content calendar and make the posts, write and make video and static ads, build a brand kit, edit photos and videos, shoot stories and vertical short dramas with consistent characters, animate stills, score music and voiceovers, make explainers, remix a reference edit and work on ImagineArt flow canvases. Every generation runs through the ImagineArt MCP and is shown to you before credits are spent.",
+    "developerName": "ImagineArt",
+    "category": "Design",
+    "capabilities": [
+      "Read",
+      "Write"
+    ],
+    "websiteURL": "https://www.imagine.art/mcp?ref=github-skills",
+    "defaultPrompt": [
+      "Plan this week's Instagram posts for my brand and make them",
+      "Make three ads for this product",
+      "Build a brand kit and logo for my business",
+      "Turn this photo into a living portrait",
+      "Start a vertical short drama series",
+      "Make an infographic from these numbers",
+      "Write a 30-second jingle for my cafe",
+      "Remix this reel with me as the star"
+    ],
+    "composerIcon": "./assets/logo.png",
+    "logo": "./assets/logo.png"
+  }
+}
