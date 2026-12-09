@@ -7,7 +7,6 @@ on:
 
 permissions:
   contents: write
-  pull-requests: write
 
 # The refresh token rotates on every run, so two runs must never overlap.
 concurrency:
@@ -16,7 +15,7 @@ concurrency:
 
 jobs:
   sync:
-    name: Fetch, validate and open a PR
+    name: Fetch, validate and push
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -42,51 +41,16 @@ jobs:
       - name: Run the validate-skills checks
         run: python3 scripts/run-validate-checks.py
 
-      # Never pushes to main: the result goes to bot/sync-skills and a person merges the PR.
-      - name: Open or update the sync PR
-        env:
-          GH_TOKEN: ${{ github.token }}
+      - name: Commit and push to main
         run: |
           set -euo pipefail
-          branch=bot/sync-skills
-          pr=$(gh pr list --head "$branch" --base main --state open --json number --jq '.[0].number // empty')
           git add -A skills
           if git diff --cached --quiet; then
-            echo "Skills already match main."
-            if [ -n "$pr" ]; then
-              gh pr close "$pr" --comment "The server now matches main, so this sync is no longer needed."
-            fi
+            echo "Skills are already up to date."
             exit 0
           fi
-
-          changed=$(git diff --cached --name-only -- skills | cut -d/ -f2 | sort -u | sed 's/^/- `/; s/$/`/')
-          stat=$(git diff --cached --stat)
+          git diff --cached --stat
           git -c user.name="github-actions[bot]" \
               -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
               commit -m "Sync skills from MCP"
-          # The bot branch is always main plus one sync commit, so it is replaced on every run.
-          git push --force origin "HEAD:refs/heads/$branch"
-
-          {
-            echo "Daily sync of \`skills/\` from the ImagineArt MCP server (\`get_skill_instructions\` and \`get_skill_file\`), with \`overrides/*.patch\` reapplied."
-            echo
-            echo "**Changed skills**"
-            echo
-            echo "$changed"
-            echo
-            echo "**Diff stat**"
-            echo
-            echo '```'
-            echo "$stat"
-            echo '```'
-            echo
-            echo "This PR was opened with the workflow's GITHUB_TOKEN, so validate-skills.yml does not run on it. The sync job already ran the same checks (scripts/run-validate-checks.py) before opening it, and it only opens a PR when they pass."
-            echo
-            echo "Run: ${GITHUB_SERVER_URL}/${GITHUB_REPOSITORY}/actions/runs/${GITHUB_RUN_ID}"
-          } > "$RUNNER_TEMP/pr-body.md"
-
-          if [ -n "$pr" ]; then
-            gh pr edit "$pr" --title "Sync skills from MCP" --body-file "$RUNNER_TEMP/pr-body.md"
-          else
-            gh pr create --base main --head "$branch" --title "Sync skills from MCP" --body-file "$RUNNER_TEMP/pr-body.md"
-          fi
+          git push origin HEAD:main
