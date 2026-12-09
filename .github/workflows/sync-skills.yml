@@ -1,0 +1,56 @@
+name: Sync skills from MCP
+
+on:
+  schedule:
+    - cron: "17 3 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# The refresh token rotates on every run, so two runs must never overlap.
+concurrency:
+  group: sync-skills
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    name: Fetch, validate and push
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install PyYAML
+        run: pip install pyyaml --quiet
+
+      - name: Fetch skills and apply overrides
+        env:
+          IMAGINE_CLIENT_ID: ${{ secrets.IMAGINE_CLIENT_ID }}
+          IMAGINE_REFRESH_TOKEN: ${{ secrets.IMAGINE_REFRESH_TOKEN }}
+          SECRETS_PAT: ${{ secrets.SECRETS_PAT }}
+        run: python3 scripts/sync-skills.py
+
+      - name: Run the validate-skills checks
+        run: python3 scripts/run-validate-checks.py
+
+      - name: Commit and push to main
+        run: |
+          set -euo pipefail
+          git add -A skills
+          if git diff --cached --quiet; then
+            echo "Skills are already up to date."
+            exit 0
+          fi
+          git diff --cached --stat
+          git -c user.name="github-actions[bot]" \
+              -c user.email="41898282+github-actions[bot]@users.noreply.github.com" \
+              commit -m "Sync skills from MCP"
+          git push origin HEAD:main
