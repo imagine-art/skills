@@ -25,9 +25,8 @@ You need:
 
 The user's message may already carry `org_id`, `project_id`, `page_id` and `folder_id`. Use them as given.
 
-If the user names no project and gives no URL, let them pick one: call `select_organization` unless they
-already picked an organization in this chat, then `select_folder`, then `browse_workflow_projects` with both
-ids. Their pick comes back as a message with the `org_id` and `project_id` to use.
+If the user names no project and gives no URL, let them pick one: call `browse_workflow_projects`: with no
+`org_id` or `folder_id` it opens their current organization's private Default Folder, and the grid switches folders. Their pick comes back as a message with the `org_id` and `project_id` to use.
 
 This skill runs commands on the user's machine. If you can't do that from here (for example in a claude.ai
 or ChatGPT chat), you can't edit the page. Call `open_canvas` with the same `org_id`, `project_id` and
