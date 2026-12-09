@@ -1,0 +1,11 @@
+--- a/skills/canvas/SKILL.md
++++ b/skills/canvas/SKILL.md
+@@ -196,7 +196,7 @@
+ - Everyone with the page open sees you as a collaborator: your logo and name in their list, and a frame
+   around the nodes you just changed. Your changes arrive as you make them. Tell the user what you
+   changed.
+-- A node someone else is working on is refused with their name ("Hero is being edited by Sara Ali."),
++- A node someone else is working on is refused with their name ("Hero is being edited by Alex Rivera."),
+   and nothing in that batch is written. Leave that node alone, or ask the user to check with them. The
+   user's own selections never block you.
+ 
