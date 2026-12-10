@@ -28,10 +28,11 @@ The user's message may already carry `org_id`, `project_id`, `page_id` and `fold
 If the user names no project and gives no URL, let them pick one: call `browse_workflow_projects`: with no
 `org_id` or `folder_id` it opens their current organization's private Default Folder, and the grid switches folders. Their pick comes back as a message with the `org_id` and `project_id` to use.
 
-This skill runs commands on the user's machine. If you can't do that from here (for example in a claude.ai
-or ChatGPT chat), you can't edit the page. Call `open_canvas` with the same `org_id`, `project_id` and
-`page_id` to show it, and tell the user that editing needs an agent running on their machine: Claude Code
-or Cowork, Codex, Cursor or GitHub Copilot.
+This skill runs shell commands in your code environment: the user's machine, or a chat's code execution
+sandbox such as claude.ai's. If you can't run commands from here, you can't edit the page. Call
+`open_canvas` with the same `org_id`, `project_id` and `page_id` to show it, and tell the user that editing
+needs an agent that can run code: claude.ai with code execution on, Claude Code or Cowork, Codex, Cursor or
+GitHub Copilot.
 
 ## Step 1: get a pickup code and the runtime
 
