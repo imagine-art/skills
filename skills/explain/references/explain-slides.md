@@ -63,8 +63,8 @@ Show the slide plan as a table and get a yes:
 
 ## Step 5: generate the visuals
 
-- `generate_image_batch` with one full prompt per slide, up to 8 per call, `aspect_ratio` "16:9". A 20-slide
-  deck is three calls (8, 8 and 4). All images in a batch share model, frame and settings.
+- `generate_image_batch` with one full prompt per slide, up to 50 per call, `aspect_ratio` "16:9". A 20-slide
+  deck is one call. All images in a batch share model, frame and settings.
 - If the template uses a 4:3 or other frame, use that ratio instead, checking it is in the model's list
   (`references/explain-design.md`, section 7).
 - For icons that sit on a coloured slide, offer `gpt-image-2.5-flare` with `background` "transparent".

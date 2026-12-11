@@ -70,7 +70,7 @@ Each page prompt, in order: the style block, the look blocks of the characters o
 then the picture, the camera distance, and the text zone ("plain sky across the top third, kept clear").
 End with "no text, no letters, no captions, no watermark" unless the pages are lettered.
 
-- `generate_image_batch` takes up to 8 prompts with one shared `image_url` list: group pages by their cast
+- `generate_image_batch` takes up to 50 prompts with one shared `image_url` list: group pages by their cast
   and pass those characters' sheets (and a style frame, if any) as the shared references.
 - Pass the page's `aspect_ratio` on every call: 1:1 square, 3:4 or 4:5 portrait, 4:3 landscape.
 - For print, ask for the largest size the model offers: with the default model, `resolution` "4K" when

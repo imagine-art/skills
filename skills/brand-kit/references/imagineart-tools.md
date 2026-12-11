@@ -85,8 +85,7 @@ more combine, for example a product plus a setting), optional `count`, `model`, 
 Instagram post: the image prompt in the Instagram post recipe in `make-asset` on `generate_image` (1:1, 4:5 or 9:16). You write
 the caption and hashtags in the reply, using the skill's caption rules instead of generic ones.
 
-A carousel is one `generate_image_batch` call: one full prompt per slide, in order (up to 8; split longer
-carousels into two calls), the same `aspect_ratio` (4:5 default) and `model` `gpt-image-2.5-flare` for legible slide
+A carousel is one `generate_image_batch` call: one full prompt per slide, in order, the same `aspect_ratio` (4:5 default) and `model` `gpt-image-2.5-flare` for legible slide
 text. Before the first carousel, ask slide count (3 to 10, default 5) and frame in one question unless the
 user already said.
 

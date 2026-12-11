@@ -63,7 +63,7 @@ Write the list as a table and get a yes on it:
   seconds. If the user picks another model, check that its list includes 1080p and pass `resolution` "1080p".
 - **Duration**: pass a `duration` the model lists, at or just above the scene's spoken length; trim in
   assembly. A long line is split across two shots.
-- **Consistency**: generate the key stills first (`generate_image_batch`, up to 8 per call), get a yes on the
+- **Consistency**: generate the key stills first (`generate_image_batch`, up to 50 per call), get a yes on the
   look, then animate each with its still as the one `image_url`.
 
 Say the count before spending: "Make 8 clips, the voiceover and a music bed now?"

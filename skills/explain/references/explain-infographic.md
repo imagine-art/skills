@@ -72,7 +72,7 @@ Use the table in `references/explain-design.md`, section 8.
 with the exact text and data, sized to the destination, and export a PNG. ImagineArt makes the art:
 illustrations, icons and backgrounds, all without text.
 
-- One `generate_image_batch` call for the set of icons or spot illustrations (up to 8 prompts, one style
+- One `generate_image_batch` call for the set of icons or spot illustrations (up to 50 prompts, one style
   sentence repeated in each), or `generate_image` for one background.
 - For icons to place on a layout, offer `gpt-image-2.5-flare` with `background` "transparent".
 - Each prompt ends "no text, no letters, no numbers, no logos, no watermarks".
