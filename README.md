@@ -1,3 +1,5 @@
+![ImagineArt Skills: make game art in Claude Code](./assets/banner.png)
+
 # ImagineArt Skills: AI image, video, ads and music skills for Claude, Codex and Cursor
 
 [![Install in Claude](https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart)
@@ -5,9 +7,16 @@
 [![Version](https://img.shields.io/badge/version-0.2.0-green.svg)](./VERSION)
 [![Skills](https://img.shields.io/badge/skills-21-blueviolet.svg)](#skills)
 
-**Generate images in Claude Code:** run `/plugin marketplace add imagine-art/skills` and `/plugin install imagineart@imagine-art`, sign in to ImagineArt with `/mcp`, then ask for an image. The agent shows the plan and the cost, and makes it once you say yes.
+![A pixel-art knight runs through a forest, jumps, swings his sword and collects coins. The knight, his animation frames, the forest layers, the coin and the icon were made with these skills](./assets/demo.gif)
 
-![One prompt in Claude Code turned a photo of a mug into three product shots and a slow-motion video](./assets/demo.gif)
+**Make game art in Claude Code:** a character with animation frames, a parallax level, an icon and sound effects, generated in your ImagineArt account. Install, sign in with `/mcp`, then ask; the agent shows the plan and the cost first.
+
+```
+/plugin marketplace add imagine-art/skills
+/plugin install imagineart@imagine-art
+```
+
+If this is useful, a star helps us a lot ⭐
 
 AI agent skills for social content, ads, brand kits, stories, short dramas, animation, music and explainers, made with [ImagineArt](https://www.imagine.art/?ref=github-skills) (Imagine Art) through the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills). Works with Claude, Claude Code, Codex, Cursor and other agents that load Markdown skills.
 
@@ -149,8 +158,6 @@ One real run of each developer skill, made with the ImagineArt MCP on a test pro
 - [ImagineArt CLI](https://github.com/imagine-art/cli): generate from your terminal and connect the MCP to your AI apps with `npx imagineart`
 - [ImagineArt JavaScript SDK](https://github.com/imagine-art/imagine-js): call the ImagineArt API from your own app
 - [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills)
-
-If this is useful, a star helps us a lot ⭐
 
 ## License
 
