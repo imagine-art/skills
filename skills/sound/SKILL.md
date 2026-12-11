@@ -1,8 +1,8 @@
 ---
-version: 0.1.0
+version: 0.2.0
 name: sound
 description: |
-  Make the sound with ImagineArt: a score timed to a video or scene list, a song with lyrics, or a voiceover in a chosen voice. Use when: "soundtrack for this video", "background music", "jingle", "song with lyrics", "voiceover", "narration". NOT for: a person on screen saying the words (use make-asset), a narrated explainer (use explain), or a single sound effect.
+  Make the sound with ImagineArt: a score timed to a video or scene list, a song with lyrics, or a voiceover in a chosen voice. Use when: "soundtrack for this video", "background music", "jingle", "song with lyrics", "voiceover", "narration". NOT for: a person on screen saying the words (use make-asset), a narrated explainer (use explain), voice lines saved into an app or game project (use voiceover), or sound effects (use sfx).
 ---
 
 # Sound: score, song or voiceover

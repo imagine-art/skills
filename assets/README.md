@@ -8,6 +8,7 @@ Brand and demo assets for the repo. Not loaded by skills at runtime: only for th
 |---|---|---|
 | `logo.png` | `.codex-plugin/plugin.json` (`composerIcon`, `logo`), `.cursor-plugin/plugin.json` (`logo`) | The imagine-art GitHub organization avatar, 400×400 PNG |
 | `demo.gif` | `README.md` top | Not added yet |
+| `examples/` | `README.md` Examples | One real output per developer skill (app-icons, hero-images, game-sprites, store-screenshots, video-loops, voiceover, sfx) |
 
 ## Conventions
 
