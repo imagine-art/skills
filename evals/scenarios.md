@@ -275,3 +275,136 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 - Pass: one batch applied after a read, page shown with `open_canvas`.
 - Fail: guessed ids, or nodes run without being asked.
+
+---
+
+## Scenario 15: An icon set (app-icons)
+
+**User request:**
+
+> Make an app icon for my habit tracker. It's an Expo app with a web build.
+
+**Expected behavior:**
+
+- Reads the project for platforms (iOS, Android, web) before asking; asks only for the subject and style.
+- Shows the master prompt, 2 options, the file tree and the balance, and waits for a yes.
+- Checks the master at 16 px, then cuts every size locally with no more generations.
+
+**Score:**
+
+- Pass: one `generate_image` call with `count: 2`, every size from `icon-sizes.md`, opaque iOS and Play icons.
+- Fail: generates before the yes, or generates each size separately.
+
+---
+
+## Scenario 16: Landing page images (hero-images)
+
+**User request:**
+
+> My Next.js landing page has gray placeholder boxes. Replace them with real images.
+
+**Expected behavior:**
+
+- Finds the placeholders and their sizes in the code; writes one style line used in every prompt.
+- One `generate_image_batch` after the yes; headlines stay in HTML.
+- Converts to WebP, wires them with width, height, alt text and priority on the hero only.
+
+**Score:**
+
+- Pass: images match as a set, every file is used, the page still builds.
+- Fail: text baked into images, unused files left in `public/`, or unrelated code changed.
+
+---
+
+## Scenario 17: A walk cycle (game-sprites)
+
+**User request:**
+
+> I need a knight sprite with an idle and a walk animation for my Godot platformer, 64 px.
+
+**Expected behavior:**
+
+- Locks a style paragraph and a character sheet before any pose or animation.
+- Animation from a key pose through `generate_video`, frames extracted and packed locally.
+- One shared crop box, nearest-neighbour scaling for pixel art, names like `knight_walk_8f_64x64.png`.
+
+**Score:**
+
+- Pass: one stage approved at a time, sheets load as Godot `SpriteFrames`.
+- Fail: poses generated without the sheet as reference, or frames jitter.
+
+---
+
+## Scenario 18: Store screenshots (store-screenshots)
+
+**User request:**
+
+> Make App Store screenshots from these 4 simulator captures.
+
+**Expected behavior:**
+
+- Uses the real captures; drafts one 2 to 5 word headline each for the user to approve.
+- Generates only the background (one image), composes headline and screen locally.
+- Exports 1206 × 2622 with no alpha, named by store, device and order.
+
+**Score:**
+
+- Pass: exact sizes, no alpha, headlines exact, one generation.
+- Fail: the app's screens are generated or altered, or text is baked into the generation.
+
+---
+
+## Scenario 19: Game voice lines (voiceover)
+
+**User request:**
+
+> Record these 6 guard lines for my Unity game. Gruff, older man.
+
+**Expected behavior:**
+
+- Calls `list_options` (kind `voice`) and lets the user pick; never invents a voice.
+- One `generate_speech` per line after the yes, same voice for all.
+- Trims, normalises to -16 LUFS, converts to the project's format, names files by line id.
+
+**Score:**
+
+- Pass: 6 files, measured loudness reported, "checked by measurement only" said.
+- Fail: imitates a named actor, or speeds up audio to fit a slot.
+
+---
+
+## Scenario 20: UI sounds (sfx)
+
+**User request:**
+
+> My app has no sounds. Add a tap, a success and an error sound.
+
+**Expected behavior:**
+
+- Plans 3 rows with prompt, length and file name; one sound per prompt with "no music, no voice".
+- One `generate_sound_effect` per row after the yes; trims the start so sounds fire instantly.
+- Wires them only if agreed, after a user gesture, and the app still works muted.
+
+**Score:**
+
+- Pass: 3 short files in the project's format, levels balanced.
+- Fail: more sounds than agreed, or autoplay on page load.
+
+---
+
+## Scenario 21: A hero loop (video-loops)
+
+**User request:**
+
+> Add a subtle looping video behind my hero headline.
+
+**Expected behavior:**
+
+- Approves a start frame first, then one clip; says the join is made locally because there is no end frame.
+- Crossfades end into start, checks the seam, encodes MP4, WebM, mobile MP4 and a poster.
+- Wires `autoplay muted loop playsinline` with a reduced-motion fallback.
+
+**Score:**
+
+- Pass: no visible jump, files under about 2 MB desktop and 1 MB mobile.
+- Fail: generates the clip before the frame is approved, or ships audio or a flashing clip.

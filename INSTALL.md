@@ -39,7 +39,7 @@ Works with Claude Code, Cursor, Codex and any agent that picks up `~/.<agent>/sk
 npx skills add imagine-art/skills
 ```
 
-Installs all 14 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
+Installs all 21 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
 
 ## Option 2: Install in Claude
 
@@ -54,7 +54,7 @@ Claude Code only. Inside Claude Code:
 /plugin install imagineart@imagine-art
 ```
 
-Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 14 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
+Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 21 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
 
 ## Option 4: Setup script
 

@@ -17,6 +17,8 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
 REF = re.compile(r"references/([A-Za-z0-9_.-]+\.md)")
 FRONTMATTER = re.compile(r"^---\n.*?\n---\n", re.S)
+# Skills written in this repo, not served by the MCP: left out of the comparison and never synced.
+REPO_OWNED = {"app-icons", "game-sprites", "hero-images", "sfx", "store-screenshots", "video-loops", "voiceover"}
 
 
 def fail(msg):
@@ -145,7 +147,7 @@ def main():
 
     catalog = session.call("get_skill_instructions", {})["instructions_markdown"]
     served = set(re.findall(r"^- `/([a-z0-9-]+)`", catalog, re.M))
-    local = {p.name for p in SKILLS.iterdir() if p.is_dir()}
+    local = {p.name for p in SKILLS.iterdir() if p.is_dir()} - REPO_OWNED
     if served != local:
         # A new skill needs frontmatter and a marketplace entry, so a person adds or removes it.
         fail(f"server skills differ from skills/: only on server {sorted(served - local)}, only here {sorted(local - served)}")

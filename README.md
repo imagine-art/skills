@@ -3,7 +3,7 @@
 [![Install in Claude](https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
 [![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](./VERSION)
-[![Skills](https://img.shields.io/badge/skills-14-blueviolet.svg)](#skills)
+[![Skills](https://img.shields.io/badge/skills-21-blueviolet.svg)](#skills)
 
 AI agent skills for social content, ads, brand kits, stories, short dramas, animation, music and explainers, made with [ImagineArt](https://www.imagine.art/?ref=github-skills) (Imagine Art) through the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills). Works with Claude, Claude Code, Codex, Cursor and other agents that load Markdown skills.
 
@@ -90,6 +90,13 @@ Sign in to ImagineArt when your agent first connects. More options, including th
 | [`explain`](./skills/explain) | `/imagineart:explain` | An infographic, a diagram, a deck's visuals, a lesson or a narrated explainer video, with exact labels and checked facts. |
 | [`sabre`](./skills/sabre) | `/imagineart:sabre` | A new edit in a reference video's style, starring the user or their product. |
 | [`canvas`](./skills/canvas) | `/imagineart:canvas` | Start the canvas runtime with a pickup code, read a flow page as JSON and change it with batches of node and edge operations. |
+| [`app-icons`](./skills/app-icons) | `/imagineart:app-icons` | An app icon set in every size for iOS, Android, Google Play, the favicon and a PWA, saved into the project. |
+| [`hero-images`](./skills/hero-images) | `/imagineart:hero-images` | A hero, section images and a social preview image for a landing page, optimised and wired into the code. |
+| [`game-sprites`](./skills/game-sprites) | `/imagineart:game-sprites` | Consistent game characters, poses, animation sprite sheets, items and seamless tiles in one locked style. |
+| [`store-screenshots`](./skills/store-screenshots) | `/imagineart:store-screenshots` | App Store and Play Store screenshots from the app's real screens, framed with one exact headline each. |
+| [`voiceover`](./skills/voiceover) | `/imagineart:voiceover` | Voiceover from a script, one file per line, trimmed, levelled and in the project's audio format. |
+| [`sfx`](./skills/sfx) | `/imagineart:sfx` | UI and game sound effects and seamless ambience loops, one clean sound per file, ready for the code. |
+| [`video-loops`](./skills/video-loops) | `/imagineart:video-loops` | A short seamless background loop for a hero, encoded small for desktop and mobile with a poster. |
 
 The skills chain: `brand-kit` writes the brand prompt block that `social`, `social-plan`, `ads-create` and `make-asset` reuse in every prompt. `story` builds the bible that `short-drama` shoots from. `sound` scores what `story`, `explain` and `social` make.
 
@@ -111,6 +118,27 @@ The skills chain: `brand-kit` writes the brand prompt block that `social`, `soci
 | An infographic, diagram, deck visuals or explainer video | `explain` |
 | A trending edit remade with you in it | `sabre` |
 | An agent working on your ImagineArt flow canvas | `canvas` |
+| An app icon, favicon or PWA icons | `app-icons` |
+| Images for a landing page, wired into the code | `hero-images` |
+| Game sprites, sprite sheets or tiles | `game-sprites` |
+| App Store or Play Store screenshots | `store-screenshots` |
+| Voice lines or narration saved into an app or game | `voiceover` |
+| Sound effects or an ambience loop | `sfx` |
+| A seamless background video for a hero | `video-loops` |
+
+## Examples
+
+One real run of each developer skill, made with the ImagineArt MCP on a test project and finished on the machine as the skill describes.
+
+| Skill | Result |
+|---|---|
+| `app-icons` | ![Launcher icon in a round mask, themed monochrome layer, 16 and 32 px checks and the maskable PWA icon](./assets/examples/app-icons.png) |
+| `hero-images` | ![Landing page hero: a sunlit desk by a window with a mug, a plant and a notebook](./assets/examples/hero-images.webp) |
+| `game-sprites` | ![Pixel art knight sprites, front, side and back, keyed onto transparency](./assets/examples/game-sprites.png) |
+| `store-screenshots` | ![App Store and Play Store screenshots with the headline "Track every habit"](./assets/examples/store-screenshots.jpg) The app screen is a mock drawn for the test; the background is generated. |
+| `video-loops` | ![Seamless background loop: curtains moving in the breeze](./assets/examples/video-loops.gif) |
+| `voiceover` | [voiceover-welcome.mp3](./assets/examples/voiceover-welcome.mp3): "Welcome back. Your streak is safe for today." Normalised to -16 LUFS. |
+| `sfx` | [sfx-ui-tap.mp3](./assets/examples/sfx-ui-tap.mp3): a soft UI tap, start trimmed, peak at -6 dBFS. |
 
 ## Related projects
 

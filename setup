@@ -101,7 +101,7 @@ esac
 
 [ -n "$TARGET_OVERRIDE" ] && TARGET_DIR="$TARGET_OVERRIDE"
 
-SKILLS=(social-plan social ads-strategy ads-create brand-kit brand-visibility make-asset story short-drama animation sound explain sabre canvas)
+SKILLS=(social-plan social ads-strategy ads-create brand-kit brand-visibility make-asset story short-drama animation sound explain sabre canvas app-icons hero-images game-sprites store-screenshots voiceover sfx video-loops)
 
 ok "Detected host: $HOST"
 ok "Target install path: $TARGET_DIR/<skill-name>"
