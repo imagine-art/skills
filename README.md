@@ -2,12 +2,14 @@
 
 [![Install in Claude](https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white)](https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart)
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](./LICENSE)
-[![Version](https://img.shields.io/badge/version-0.1.0-green.svg)](./VERSION)
+[![Version](https://img.shields.io/badge/version-0.2.0-green.svg)](./VERSION)
 [![Skills](https://img.shields.io/badge/skills-21-blueviolet.svg)](#skills)
 
-AI agent skills for social content, ads, brand kits, stories, short dramas, animation, music and explainers, made with [ImagineArt](https://www.imagine.art/?ref=github-skills) (Imagine Art) through the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills). Works with Claude, Claude Code, Codex, Cursor and other agents that load Markdown skills.
+**Generate images in Claude Code:** run `/plugin marketplace add imagine-art/skills` and `/plugin install imagineart@imagine-art`, sign in to ImagineArt with `/mcp`, then ask for an image. The agent shows the plan and the cost, and makes it once you say yes.
 
-<!-- DEMO GIF: add assets/demo.gif (under 2 MB, 8 to 15 seconds) here: ![ImagineArt Skills demo](./assets/demo.gif) -->
+![One prompt in Claude Code turned a photo of a mug into three product shots and a slow-motion video](./assets/demo.gif)
+
+AI agent skills for social content, ads, brand kits, stories, short dramas, animation, music and explainers, made with [ImagineArt](https://www.imagine.art/?ref=github-skills) (Imagine Art) through the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills). Works with Claude, Claude Code, Codex, Cursor and other agents that load Markdown skills.
 
 ## What is this?
 
@@ -31,6 +33,8 @@ The agent shows the plan and the credit cost, then makes the image once you say 
 /plugin marketplace add imagine-art/skills
 ```
 
+**Any AI app, one command:** `npx imagineart install` adds the ImagineArt MCP to every AI app it finds (or `brew install imagine-art/tap/imagineart`, then `imagineart install`).
+
 ```bash
 npx skills add imagine-art/skills
 ```
@@ -44,7 +48,7 @@ npx skills add imagine-art/skills
 /plugin install imagineart@imagine-art
 ```
 
-The plugin connects the ImagineArt MCP. Run `/mcp` and sign in to ImagineArt the first time.
+The plugin connects the ImagineArt MCP. Run `/mcp` and sign in to ImagineArt the first time. Without the plugin: `claude mcp add --transport http --scope user ImagineArt https://mcp.imagine.art`.
 
 **Codex:**
 
@@ -142,8 +146,11 @@ One real run of each developer skill, made with the ImagineArt MCP on a test pro
 
 ## Related projects
 
-- [ImagineArt CLI](https://github.com/imagine-art/cli): `npx imagineart`
+- [ImagineArt CLI](https://github.com/imagine-art/cli): generate from your terminal and connect the MCP to your AI apps with `npx imagineart`
+- [ImagineArt JavaScript SDK](https://github.com/imagine-art/imagine-js): call the ImagineArt API from your own app
 - [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-skills)
+
+If this is useful, a star helps us a lot ⭐
 
 ## License
 

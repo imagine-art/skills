@@ -7,7 +7,7 @@ Brand and demo assets for the repo. Not loaded by skills at runtime: only for th
 | File | Used by | Notes |
 |---|---|---|
 | `logo.png` | `.codex-plugin/plugin.json` (`composerIcon`, `logo`), `.cursor-plugin/plugin.json` (`logo`) | The imagine-art GitHub organization avatar, 400×400 PNG |
-| `demo.gif` | `README.md` top | Not added yet |
+| `demo.gif` | `README.md` top | One prompt in Claude Code: a mug photo turned into three product shots and a slow-motion video. 560×314, 9.8 s, under 2 MB |
 | `examples/` | `README.md` Examples | One real output per developer skill (app-icons, hero-images, game-sprites, store-screenshots, video-loops, voiceover, sfx) |
 
 ## Conventions
@@ -18,5 +18,4 @@ Brand and demo assets for the repo. Not loaded by skills at runtime: only for th
 
 ## Known gaps
 
-- No demo GIF yet; the README has a placeholder.
 - No SVG icon; the Codex `composerIcon` uses the PNG logo.
