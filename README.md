@@ -153,6 +153,19 @@ One real run of each developer skill, made with the ImagineArt MCP on a test pro
 | `voiceover` | [voiceover-welcome.mp3](./assets/examples/voiceover-welcome.mp3): "Welcome back. Your streak is safe for today." Normalised to -16 LUFS. |
 | `sfx` | [sfx-ui-tap.mp3](./assets/examples/sfx-ui-tap.mp3): a soft UI tap, start trimmed, peak at -6 dBFS. |
 
+## Same prompt, 4 models
+
+<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+
+One start frame and one prompt, 5 seconds on each of four video models, all with sound. Ask for any of them by name, for example "make a 5 second Kling 4 clip from this image".
+
+| Model | Repo: example clips, exact prompts, price table, code |
+|---|---|
+| Magi 2 | [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api) |
+| Kling 4 | [imagine-art/kling-4-api](https://github.com/imagine-art/kling-4-api) |
+| Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
+| MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
+
 ## Related projects
 
 - [ImagineArt CLI](https://github.com/imagine-art/cli): generate from your terminal and connect the MCP to your AI apps with `npx imagineart`
