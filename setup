@@ -123,8 +123,9 @@ install_skill() {
     return
   fi
   rm -rf "$dst"
-  cp -R "$src" "$dst"
+  mkdir "$dst"
   : > "$dst/$COPY_MARKER"
+  cp -R "$src/." "$dst"
   copied=1
   ok "$skill copied"
 }
