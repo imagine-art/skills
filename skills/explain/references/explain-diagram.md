@@ -74,7 +74,7 @@ Get a yes on the structure before any styling or generation.
 **(a) Exact, in code, when the environment can write and render files.** Render the approved structure as
 Mermaid, SVG or HTML, with the exact labels, and export a PNG or SVG. ImagineArt adds the style:
 
-- spot illustrations or icons for the nodes in one `generate_image_batch` call (up to 8 prompts, the same
+- spot illustrations or icons for the nodes in one `generate_image_batch` call (up to 50 prompts, the same
   style sentence in each, "no text, no letters, no logos"), offering `gpt-image-2.5-flare` with `background`
   "transparent" so they sit cleanly on the layout;
 - a background or illustrated base (the object for an anatomy-style diagram) with one `generate_image` call,

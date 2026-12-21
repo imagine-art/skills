@@ -16,7 +16,7 @@
 <p align="center">
   <a href="https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart"><img src="https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white" alt="Install in Claude"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="./VERSION"><img src="https://img.shields.io/badge/version-0.2.0-green.svg" alt="Version 0.2.0"></a>
+  <a href="./VERSION"><img src="https://img.shields.io/badge/version-0.3.0-green.svg" alt="Version 0.3.0"></a>
   <a href="#skills"><img src="https://img.shields.io/badge/skills-21-blueviolet.svg" alt="21 skills"></a>
 </p>
 
@@ -112,6 +112,8 @@ Run `/mcp` and sign in to ImagineArt the first time, then try:
 /imagineart:make-asset make a thumbnail for my video about sourdough starters
 ```
 
+It picks the right model and makes the image. For batches, video or music, it tells you the credit cost first.
+
 **Cursor:** add the server to `~/.cursor/mcp.json`, then install the skills.
 
 ```json
@@ -137,6 +139,19 @@ npx skills add imagine-art/skills
 ```
 
 **Anything else:** `npx imagineart install` adds the ImagineArt MCP to every AI app it finds; on claude.ai and the Claude desktop app, use **Install in Claude** above. More options, including the `./setup` script, are in [INSTALL.md](./INSTALL.md); [INSTALL_FOR_AGENTS.md](./INSTALL_FOR_AGENTS.md) is a runbook to paste into your agent, and [COOKBOOK.md](./COOKBOOK.md) has end-to-end recipes.
+
+## Same prompt, 4 models
+
+<p align="center"><img src="https://raw.githubusercontent.com/imagine-art/magi-2-api/main/assets/compare.gif" width="800" alt="One paper boat prompt and start frame run on Magi 2, Kling 4, Seedance 2.5 and MiniMax H3"></p>
+
+One start frame and one prompt, 5 seconds on each of four video models, all with sound. Ask for any of them by name, for example "make a 5 second Kling 4 clip from this image".
+
+| Model | Repo: example clips, exact prompts, price table, code |
+|---|---|
+| Magi 2 | [imagine-art/magi-2-api](https://github.com/imagine-art/magi-2-api) |
+| Kling 4 | [imagine-art/kling-4-api](https://github.com/imagine-art/kling-4-api) |
+| Seedance 2.5 | [imagine-art/seedance-2.5-api](https://github.com/imagine-art/seedance-2.5-api) |
+| MiniMax H3 | [imagine-art/minimax-h3-api](https://github.com/imagine-art/minimax-h3-api) |
 
 ## Related projects
 

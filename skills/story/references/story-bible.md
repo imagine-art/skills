@@ -74,7 +74,7 @@ nothing before the yes, unless the request already said to make them.
 
 Follow Character sheets and Location plates in `references/story-continuity.md`:
 
-1. **Turnarounds**: fictional leads with no shared reference in one `generate_image_batch` (up to 8 prompts),
+1. **Turnarounds**: fictional leads with no shared reference in one `generate_image_batch` (up to 50 prompts),
    16:9, the style block and look block in each prompt. A lead made from the user's photo gets its own
    `generate_image` call with that photo as `image_url`.
 2. **Check and approve** each turnaround against its block. Regenerate only the ones the user wants changed,

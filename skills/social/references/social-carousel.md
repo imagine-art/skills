@@ -75,8 +75,7 @@ background, warm orange accent (#FF7A2E), outdoor photography, generous margins,
 Then confirm: "Make this 5-slide 4:5 carousel now?" Generate nothing before the yes, unless the request
 already said "make it".
 
-- Call `generate_image_batch` once with the prompts in slide order (cover first, end slide last; at most 8
-  per call, so split a longer carousel into two calls), `aspect_ratio` (4:5 default) and `model`
+- Call `generate_image_batch` once with the prompts in slide order (cover first, end slide last), `aspect_ratio` (4:5 default) and `model`
   `gpt-image-2.5-flare`, which renders slide text well and takes 4:5. Write the slide text in the user's language.
 - For a product carousel, pass the product photo as `image_url`; it applies to every slide (upload it first
   if it has no link).

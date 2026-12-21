@@ -95,7 +95,7 @@ frame." The video model normalises a look it is not told to hold.
 State the count and how it splits, for example "14 keyframes in 3 batches at 16:9. Make them now?"
 Generate nothing before the yes, unless the request already said to make them.
 
-`generate_image_batch` takes up to 8 prompts and applies one `image_url` list to all of them, so group the
+`generate_image_batch` takes up to 50 prompts and applies one `image_url` list to all of them, so group the
 shots by their references:
 
 - One batch per scene or per place where the same characters appear, with that scene's sheets and plate as

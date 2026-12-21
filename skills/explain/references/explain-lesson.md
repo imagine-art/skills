@@ -54,7 +54,7 @@ Check every answer against the source material.
 - **Processes, systems, cycles, labelled parts**: use `references/explain-diagram.md` so labels and arrows are exact.
 - **Data**: use `references/explain-infographic.md`.
 - **Scenes and illustrations** (a workplace situation, a story for children): `generate_image`, or
-  `generate_image_batch` for the set (up to 8 prompts per call), with one style sentence repeated in each
+  `generate_image_batch` for the set (up to 50 prompts per call), with one style sentence repeated in each
   prompt so the lesson looks like one piece. No text in these images; titles and labels are set in the
   lesson tool.
 - **Slides** for a live class: plan them with `references/explain-slides.md`.
