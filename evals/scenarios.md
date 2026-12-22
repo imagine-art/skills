@@ -306,7 +306,7 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 **Expected behavior:**
 
 - Finds the placeholders and their sizes in the code; writes one style line used in every prompt.
-- One `generate_image_batch` after the yes; headlines stay in HTML.
+- One `generate_image_batch` per aspect ratio after the yes, each passing its `aspect_ratio`; headlines stay in HTML.
 - Converts to WebP, wires them with width, height, alt text and priority on the hero only.
 
 **Score:**

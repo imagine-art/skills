@@ -45,8 +45,9 @@ Ask: "Make these N images now?" Generate nothing before a yes.
 
 ## 3. Generate
 
-One `generate_image_batch` call with every prompt (hero options included), the model unset unless the user
-names one. Look at all results together: same light, same palette, same level of detail. An image that
+One `generate_image_batch` call per aspect ratio in the plan, with that `aspect_ratio` and every prompt that
+uses it (hero options included): a batch gives all its images one ratio, and 1:1 if none is passed. Leave the
+model unset unless the user names one. Look at all results together: same light, same palette, same level of detail. An image that
 breaks the set gets one retry with a corrected prompt, only after the user says yes to its cost. If a prompt fails twice,
 change the wording or the model and say so; never fall back to stock photos or a CSS gradient silently.
 
