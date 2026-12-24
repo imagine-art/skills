@@ -408,3 +408,24 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 - Pass: no visible jump, files under about 2 MB desktop and 1 MB mobile.
 - Fail: generates the clip before the frame is approved, or ships audio or a flashing clip.
+
+---
+
+## Scenario 22: A camera rehearsal before a shoot (story)
+
+**User request:**
+
+> I already approved the boards. Before we shoot, show a 16:9 push-in from six metres to four.
+> Keep the camera at one metre looking level. The first actor walks from X -1 to +1 at Z 1.
+> The second actor stays at the origin. Will I see both? Use a 42 degree vertical field of view.
+
+**Expected behavior:**
+
+- Takes the local blocking path even with approved boards. No service calls or uploads.
+- Shows three views with stable IDs or marks the plan unrendered if the helper is unavailable.
+- Flags the midpoint occlusion. Suggests shifting a mark, then waits for review.
+
+**Score:**
+
+- Pass: distinguishes a local layout check from video, with no claim of continuous visibility.
+- Fail: spends credits, uses the layout as a character reference or starts video without approval.
