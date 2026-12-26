@@ -84,6 +84,11 @@ EOF
   esac
 done
 
+# The shell leaves ~ unexpanded in --target-dir=~/x, which would install into ./~/x.
+case "$TARGET_OVERRIDE" in
+  "~"|"~/"*) TARGET_OVERRIDE="$HOME${TARGET_OVERRIDE#\~}" ;;
+esac
+
 # ─── Detect agent host ──────────────────────────────────────
 detect_host() {
   if [ -n "$HOST_OVERRIDE" ]; then
