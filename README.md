@@ -80,7 +80,7 @@ The app screen in the store screenshots is a mock drawn for the test; the backgr
 | [`brand-kit`](./skills/brand-kit) | `/imagineart:brand-kit` | Voice, contrast-checked palette, logo and a prompt block every visual reuses. |
 | [`brand-visibility`](./skills/brand-visibility) | `/imagineart:brand-visibility` | How often AI answers name you and what they cite, then the fixes: crawler access, quotable pages and off-site mentions. |
 | [`make-asset`](./skills/make-asset) | `/imagineart:make-asset` | Edit, restyle or recreate a photo, edit a video, animate a photo, talking avatar, poster or book cover, product or food photo, POV walkthrough, logo, thumbnail, interior, drone, jewelry or cooking video. |
-| [`story`](./skills/story) | `/imagineart:story` | A story bible and character sheets or turnarounds, scenes and episodes shot as clips with the same characters, or a picture book or comic. |
+| [`story`](./skills/story) | `/imagineart:story` | A story bible, character sheets, optional local camera rehearsals (three views with C++17), consistent clips, picture books and comics. |
 | [`short-drama`](./skills/short-drama) | `/imagineart:short-drama` | A vertical short drama series: the premise engine, cast and season arc, then each episode beat-sheeted, shot and captioned with the same cast. |
 | [`animation`](./skills/animation) | `/imagineart:animation` | Animate a photo, make a motion design film for a product or brand, put a person into a reference clip, make a still speak, or reveal a logo or product. |
 | [`sound`](./skills/sound) | `/imagineart:sound` | A soundtrack timed to a video, a song with lyrics, or a voiceover in a chosen voice. |
