@@ -200,7 +200,7 @@ fi
 info "Connect the ImagineArt MCP ($MCP_URL) if you have not already:"
 case "$HOST" in
   claude) echo "    claude mcp add --transport http imagineart $MCP_URL   (then /mcp to sign in)" ;;
-  codex)  echo "    codex mcp add imagineart --url $MCP_URL" ;;
+  codex)  echo "    npx -y imagineart install codex   (opens your browser to sign in)" ;;
   cursor) echo "    add \"imagineart\": { \"type\": \"http\", \"url\": \"$MCP_URL\" } under mcpServers in ~/.cursor/mcp.json" ;;
   *)      echo "    add $MCP_URL as an HTTP MCP server in your agent's settings" ;;
 esac

@@ -135,9 +135,11 @@ npx skills add imagine-art/skills
 **Codex**
 
 ```bash
-codex mcp add imagineart --url https://mcp.imagine.art
+npx -y imagineart install codex
 npx skills add imagine-art/skills
 ```
+
+The first command opens your browser to sign in to ImagineArt, then connects Codex. Adding the server to Codex by URL doesn't work yet: Codex refuses the sign-in.
 
 **Anything else:** `npx imagineart install` adds the ImagineArt MCP to every AI app it finds; on claude.ai and the Claude desktop app, use **Install in Claude** above. More options, including the `./setup` script, are in [INSTALL.md](./INSTALL.md); [INSTALL_FOR_AGENTS.md](./INSTALL_FOR_AGENTS.md) is a runbook to paste into your agent, and [COOKBOOK.md](./COOKBOOK.md) has end-to-end recipes.
 
