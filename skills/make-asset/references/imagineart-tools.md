@@ -116,7 +116,7 @@ closely. Everything else (flashes, tempo, the drop, the grade) you read off the 
 yourself. It generates nothing and costs no credits.
 
 `generate_video_captions`: needs `asset_id` of a finished ImagineArt video and a style `preset` from
-`list_options` (kind `caption_preset`) (or let `select_caption_preset` show the choices). Only after the video exists.
+`list_options` (kind `caption_preset`). Only after the video exists.
 
 ## Ads with a presenter
 

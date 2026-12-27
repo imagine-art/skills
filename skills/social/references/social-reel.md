@@ -97,7 +97,7 @@ After the yes:
 3. **Music**: `generate_music` with genre, mood, tempo and instruments in `prompt`, `duration` matched to the
    timed total (1 to 90 seconds) and `variation` "instrumental" under a voiceover.
 4. **Captions**: `generate_video_captions` needs a finished ImagineArt video (`asset_id`) and a `preset` from
-   `list_options` (kind `caption_preset`) (or `select_caption_preset`). Use it on a clip once it exists; for the assembled
+   `list_options` (kind `caption_preset`). Use it on a clip once it exists; for the assembled
    edit, the `captions.srt` from Step 4 loads into any editor.
 5. **Cover**: for Shorts or YouTube, follow the Thumbnail recipe in `make-asset` with the title, channel style and featured
    subject, plus 2 or 3 overlay text options of 3 to 5 words. For a Reel or TikTok cover, the

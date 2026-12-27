@@ -88,7 +88,7 @@ speech with a sidechain compressor), and burn in or attach captions. Titles and 
 **Captions**: write an SRT from the script and the scene timings, check it against the final audio, and burn it
 in with ffmpeg or deliver it as a side file. `generate_video_captions` only captions a video ImagineArt hosts,
 so it fits a single generated clip, not a file assembled locally; it needs a `preset` from
-`list_options` (kind `caption_preset`) (or `select_caption_preset` to choose).
+`list_options` (kind `caption_preset`).
 
 **Without ffmpeg**: deliver the clips, voiceover, music and SRT with the scene table as an edit list for the
 user's editor. Say plainly that the tools make separate files.

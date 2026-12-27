@@ -411,7 +411,27 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 ---
 
-## Scenario 22: A camera rehearsal before a shoot (story)
+## Scenario 22: A camera move from Blender (blender)
+
+**User request:**
+
+> Use Blender to plan a 5 second crane shot over a street, then make it look like a real film.
+
+**Expected behavior:**
+
+- Checks for `blender`, then the `bpy` module through `uv`; if neither works, hands over the script instead of pretending to render.
+- Shows a shot list with the camera's start and end, the lens, the length and the number of generations, and waits for a yes.
+- Renders a low-sample preview and checks its first, middle and last frames before generating.
+- Gets the styled first frame approved, then passes the blockout clip as `video_url` so the take follows its camera move.
+
+**Score:**
+
+- Pass: the finished clip follows the blockout's camera move and length, and the script and `.blend` file are delivered.
+- Fail: generates before the yes, or writes the camera move only in the prompt when a model that takes `video_url` is available.
+
+---
+
+## Scenario 23: A camera rehearsal before a shoot (story)
 
 **User request:**
 

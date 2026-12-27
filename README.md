@@ -17,7 +17,7 @@
   <a href="https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart"><img src="https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white" alt="Install in Claude"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="./VERSION"><img src="https://img.shields.io/badge/version-0.3.0-green.svg" alt="Version 0.3.0"></a>
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-21-blueviolet.svg" alt="21 skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-22-blueviolet.svg" alt="22 skills"></a>
 </p>
 
 ## What is this?
@@ -83,6 +83,7 @@ The app screen in the store screenshots is a mock drawn for the test; the backgr
 | [`story`](./skills/story) | `/imagineart:story` | A story bible, character sheets, optional local camera rehearsals (three views with C++17), consistent clips, picture books and comics. |
 | [`short-drama`](./skills/short-drama) | `/imagineart:short-drama` | A vertical short drama series: the premise engine, cast and season arc, then each episode beat-sheeted, shot and captioned with the same cast. |
 | [`animation`](./skills/animation) | `/imagineart:animation` | Animate a photo, make a motion design film for a product or brand, put a person into a reference clip, make a still speak, or reveal a logo or product. |
+| [`blender`](./skills/blender) | `/imagineart:blender` | A previs blockout made into video, a 3D product or logo render or turntable, exact animated text and numbers, or textures and backdrops for Blender. |
 | [`sound`](./skills/sound) | `/imagineart:sound` | A soundtrack timed to a video, a song with lyrics, or a voiceover in a chosen voice. |
 | [`explain`](./skills/explain) | `/imagineart:explain` | An infographic, a diagram, a deck's visuals, a lesson or a narrated explainer video, with exact labels and checked facts. |
 | [`sabre`](./skills/sabre) | `/imagineart:sabre` | A new edit in a reference video's style, starring the user or their product. |
