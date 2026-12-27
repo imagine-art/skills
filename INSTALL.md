@@ -36,7 +36,7 @@ The skills drive the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-ski
 | Codex | `codex mcp add imagineart --url https://mcp.imagine.art` |
 | Cursor | add `"imagineart": { "type": "http", "url": "https://mcp.imagine.art" }` under `mcpServers` in `~/.cursor/mcp.json` |
 
-`voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `sabre` also uses `ffmpeg` locally when it can, and `canvas` needs Node 22 or newer.
+`voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `sabre` also uses `ffmpeg` locally when it can, `canvas` needs Node 22 or newer, and `blender` needs Blender or Python with `uv`, plus `ffmpeg`.
 
 ## Option 1: `npx skills` (recommended, cross-agent)
 
@@ -46,7 +46,7 @@ Works with Claude Code, Cursor, Codex and any agent that picks up `~/.<agent>/sk
 npx skills add imagine-art/skills
 ```
 
-Installs all 21 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
+Installs all 22 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
 
 ## Option 2: Install in Claude
 
@@ -61,7 +61,7 @@ Claude Code only. Inside Claude Code:
 /plugin install imagineart@imagine-art
 ```
 
-Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 21 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
+Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 22 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
 
 ## Option 4: Setup script
 

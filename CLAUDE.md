@@ -81,7 +81,7 @@ Each skill folder is **independent**. No `../` parent-directory references. Ever
 A single repo-wide version must match every skill and plugin manifest:
 
 - `VERSION`: the source of truth.
-- `skills/*/SKILL.md`: `version:` in frontmatter (21 skills).
+- `skills/*/SKILL.md`: `version:` in frontmatter (22 skills).
 - `.claude-plugin/marketplace.json`: `plugins[0].version`.
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`: top-level `version`.
 
