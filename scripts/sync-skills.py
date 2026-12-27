@@ -51,6 +51,27 @@ def save_refresh_token(token):
     fail("could not save the rotated refresh token. Run scripts/auth-once.py to sign in again.")
 
 
+def response_event(stream, request_id):
+    """Read one matching JSON-RPC response, not the last line of an SSE stream."""
+    data = []
+    for raw_line in stream:
+        line = raw_line.decode("utf-8").rstrip("\r\n")
+        if not line:
+            if data:
+                try:
+                    msg = json.loads("\n".join(data))
+                except json.JSONDecodeError:
+                    fail("MCP returned malformed SSE data")
+                data = []
+                if isinstance(msg, dict) and msg.get("id") == request_id:
+                    return msg
+            continue
+        if line.startswith("data:"):
+            value = line[5:]
+            data.append(value[1:] if value.startswith(" ") else value)
+    fail(f"MCP stream ended without response id {request_id}")
+
+
 class Session:
     def __init__(self, access_token):
         self.token, self.sid, self.n = access_token, None, 0
@@ -73,13 +94,16 @@ class Session:
             r = urllib.request.urlopen(urllib.request.Request(MCP, json.dumps(body).encode(), headers), timeout=120)
         except urllib.error.HTTPError as e:
             fail(f"MCP {method} failed: HTTP {e.code}")
-        self.sid = self.sid or r.headers.get("mcp-session-id")
-        raw = r.read().decode()
-        if notify:
-            return None
-        if "text/event-stream" in r.headers.get("content-type", ""):
-            raw = [line[5:] for line in raw.splitlines() if line.startswith("data:")][-1]
-        msg = json.loads(raw)
+        with r:
+            self.sid = self.sid or r.headers.get("mcp-session-id")
+            if notify:
+                return None
+            if "text/event-stream" in r.headers.get("content-type", ""):
+                msg = response_event(r, body["id"])
+            else:
+                msg = json.load(r)
+                if not isinstance(msg, dict) or msg.get("id") != body["id"]:
+                    fail(f"MCP {method} returned an unexpected response id")
         if "error" in msg:
             fail(f"MCP {method} error: {msg['error']}")
         return msg["result"]
