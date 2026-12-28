@@ -146,6 +146,12 @@ install_skill() {
   ok "$skill copied"
 }
 
+# True if setup may replace this symlink: it is broken, or it points into a clone of this repo.
+# Any other symlink is the user's own.
+is_our_link() {
+  [ ! -e "$1" ] || grep -qs '"name": "imagine-art"' "$(readlink "$1")/../../.claude-plugin/marketplace.json"
+}
+
 mkdir -p "$TARGET_DIR"
 for skill in "${SKILLS[@]}"; do
   src="$REPO_DIR/skills/$skill"
@@ -154,7 +160,7 @@ for skill in "${SKILLS[@]}"; do
     err "Source missing: $src"
     continue
   fi
-  if [ -L "$dst" ]; then
+  if [ -L "$dst" ] && is_our_link "$dst"; then
     if [ "$(readlink "$dst")" = "$src" ]; then
       ok "$skill already symlinked"
     else
