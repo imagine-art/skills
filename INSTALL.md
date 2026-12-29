@@ -16,7 +16,7 @@ These skills ship in this repo:
 - **`explain`**: infographics, diagrams, slide visuals, lessons and explainer videos
 - **`sabre`**: a reference edit remixed with the user as the star
 - **`canvas`**: an agent working on an ImagineArt flow canvas page
-- **`app-icons`**: an app icon set in every size for iOS, Android, Google Play, the favicon and a PWA
+- **`app-icons`**: an app icon set in every size for iOS, Android, Google Play, the favicon and a PWA, or a read-only audit of icons a project already has
 - **`hero-images`**: landing page hero, section and social preview images, wired into the code
 - **`game-sprites`**: consistent game characters, sprite sheets, items and seamless tiles
 - **`store-screenshots`**: App Store and Play Store screenshots from the app's real screens
