@@ -2,8 +2,8 @@
 # imagineart-skills update-check — opt-in version check.
 # Prints one of:
 #   JUST_UPGRADED <old> <new>       — marker found from a recent upgrade
-#   UPGRADE_AVAILABLE <old> <new>   — remote VERSION differs from local
-#   (nothing)                       — up to date, snoozed, disabled, or fetch failed
+#   UPGRADE_AVAILABLE <old> <new>   — remote VERSION is newer than local
+#   (nothing)                       — up to date or ahead, snoozed, disabled, or fetch failed
 #
 # Usage:
 #   ./scripts/update-check.sh           # quiet check
@@ -60,6 +60,16 @@ check_snooze() {
   return 1
 }
 
+# ─── Version helper ───────────────────────────────────────
+# True when $1 is a later version than $2. Compares number by number, so 0.10.0 is later than 0.9.0.
+is_newer() {
+  awk -v a="$1" -v b="$2" 'BEGIN {
+    n = split(a, x, "."); m = split(b, y, ".")
+    for (i = 1; i <= n || i <= m; i++) if (x[i] + 0 != y[i] + 0) exit !(x[i] + 0 > y[i] + 0)
+    exit 1
+  }'
+}
+
 # ─── Step 1: local version ────────────────────────────────
 [ ! -f "$VERSION_FILE" ] && exit 0
 LOCAL="$(tr -d '[:space:]' < "$VERSION_FILE")"
@@ -111,7 +121,8 @@ if ! echo "$REMOTE" | grep -qE '^[0-9]+\.[0-9.]+$'; then
   exit 0
 fi
 
-if [ "$LOCAL" = "$REMOTE" ]; then
+# Same version, or a checkout that is ahead of the last release
+if ! is_newer "$REMOTE" "$LOCAL"; then
   echo "UP_TO_DATE $LOCAL" > "$CACHE_FILE"
   exit 0
 fi
