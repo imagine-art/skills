@@ -17,7 +17,7 @@
   <a href="https://claude.ai/customize/plugins/new?marketplace=imagine-art%2Fskills&plugin=imagineart"><img src="https://img.shields.io/badge/Install_in-Claude-D97757?logo=claude&logoColor=white" alt="Install in Claude"></a>
   <a href="./LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="License: MIT"></a>
   <a href="./VERSION"><img src="https://img.shields.io/badge/version-0.3.0-green.svg" alt="Version 0.3.0"></a>
-  <a href="#skills"><img src="https://img.shields.io/badge/skills-22-blueviolet.svg" alt="22 skills"></a>
+  <a href="#skills"><img src="https://img.shields.io/badge/skills-23-blueviolet.svg" alt="23 skills"></a>
 </p>
 
 ## What is this?
@@ -95,6 +95,7 @@ The app screen in the store screenshots is a mock drawn for the test; the backgr
 | [`voiceover`](./skills/voiceover) | `/imagineart:voiceover` | Voiceover from a script, one file per line, trimmed, levelled and in the project's audio format. |
 | [`sfx`](./skills/sfx) | `/imagineart:sfx` | UI and game sound effects and seamless ambience loops, one clean sound per file, ready for the code. |
 | [`video-loops`](./skills/video-loops) | `/imagineart:video-loops` | A short seamless background loop for a hero, encoded small for desktop and mobile with a poster. |
+| [`style-presets`](./skills/style-presets) | `/imagineart:style-presets` | Choose and lock a visual style preset before generating, then keep that style across one image or a whole batch. |
 
 The skills chain: `brand-kit` writes the brand prompt block that `social`, `social-plan`, `ads-create` and `make-asset` reuse in every prompt. `story` builds the bible that `short-drama` shoots from. `sound` scores what `story`, `explain` and `social` make.
 

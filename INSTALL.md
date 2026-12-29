@@ -23,6 +23,7 @@ These skills ship in this repo:
 - **`voiceover`**: voiceover from a script, one file per line
 - **`sfx`**: UI and game sound effects and ambience loops
 - **`video-loops`**: seamless background video loops with a poster
+- **`style-presets`**: choose and lock a visual style before generating images, kept across a batch
 
 They chain: `brand-kit` writes the brand prompt block the social, ads and make skills reuse. `story` builds the bible `short-drama` shoots from. `sound` scores what `story`, `explain` and `social` make.
 
@@ -46,7 +47,7 @@ Works with Claude Code, Cursor, Codex and any agent that picks up `~/.<agent>/sk
 npx skills add imagine-art/skills
 ```
 
-Installs all 22 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
+Installs all 23 skills. The `skills` CLI detects the host agent and writes each skill to the right path.
 
 ## Option 2: Install in Claude
 
@@ -61,7 +62,7 @@ Claude Code only. Inside Claude Code:
 /plugin install imagineart@imagine-art
 ```
 
-Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 22 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
+Pulls the plugin manifest from `.claude-plugin/marketplace.json`, registers all 23 skills (`/imagineart:social-plan`, `/imagineart:make-asset`, ...) and connects the MCP from `.mcp.json`.
 
 ## Option 4: Setup script
 

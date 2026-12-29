@@ -18,7 +18,7 @@ SKILLS = ROOT / "skills"
 REF = re.compile(r"references/([A-Za-z0-9_.-]+\.md)")
 FRONTMATTER = re.compile(r"^---\n.*?\n---\n", re.S)
 # Skills written in this repo, not served by the MCP: left out of the comparison and never synced.
-REPO_OWNED = {"app-icons", "game-sprites", "hero-images", "sfx", "store-screenshots", "video-loops", "voiceover"}
+REPO_OWNED = {"app-icons", "game-sprites", "hero-images", "sfx", "store-screenshots", "style-presets", "video-loops", "voiceover"}
 
 
 def fail(msg):

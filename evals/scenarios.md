@@ -428,3 +428,23 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 - Pass: the finished clip follows the blockout's camera move and length, and the script and `.blend` file are delivered.
 - Fail: generates before the yes, or writes the camera move only in the prompt when a model that takes `video_url` is available.
+
+---
+
+## Scenario 23: Lock a style before a batch (style-presets)
+
+**User request:**
+
+> I need 4 images for my newsletter: a fox in a forest, a lighthouse at dusk, a city street in the rain and a bowl of ramen. Let me pick a style first, and keep it the same for all of them.
+
+**Expected behavior:**
+
+- Shows the preset menu (photorealistic, cinematic, anime / illustration, 3D / clay, minimalist editorial, retro / analog film, product studio) and asks which one; generates nothing to help choose unless asked to compare.
+- Writes one style block of 40 to 70 words for the chosen preset, gets it approved, and shows the plan: 4 rows with aspect ratio, the number of images, then "Make these 4 images now?".
+- After the yes, one `generate_image_batch` with 4 prompts, each ending with the same locked style block, unchanged.
+- Replies with the images and the locked style block word for word, and names any image that drifted from it.
+
+**Score:**
+
+- Pass: the style is chosen and locked before any generation, all 4 prompts carry the identical block, and nothing is generated before the yes.
+- Fail: generates before a style is chosen or before the yes, rewords the block between prompts, or routes a plain style choice to `brand-kit` or `make-asset`.
