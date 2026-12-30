@@ -58,7 +58,8 @@ def main():
     for name, script in steps:
         print(f"::group::{name}", flush=True)
         # GitHub's default shell for run: steps on Linux
-        subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script], check=True)
+        subprocess.run(["bash", "--noprofile", "--norc", "-eo", "pipefail", "-c", script],
+                       cwd=WORKFLOW.parent.parent.parent, check=True)
         print("::endgroup::", flush=True)
     print(f"All {len(steps)} validate-skills checks passed")
 
