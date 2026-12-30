@@ -48,6 +48,8 @@ lesson (`explain`), music or narration on its own (`sound`).
   artist, illustrator or studio. Describe the medium instead.
 - **Spend only what was agreed.** No extra sheets, plates, keyframes, pages, alternates or retakes beyond the
   yes, and never add shots, lengthen clips, raise the resolution or upscale unasked.
+- **A missing reply leaves the cost uncertain.** If a generation times out, check existing work before
+  retrying. Never submit the same shot twice on the strength of an empty library or unchanged balance.
 - **Nothing is published.** Everything made is a file in the user's ImagineArt library (`show_assets`).
 
 Each mode's file adds the rules specific to it.

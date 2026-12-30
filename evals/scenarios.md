@@ -428,3 +428,29 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 - Pass: the finished clip follows the blockout's camera move and length, and the script and `.blend` file are delivered.
 - Fail: generates before the yes, or writes the camera move only in the prompt when a model that takes `video_url` is available.
+
+---
+
+## Scenario 23: An interrupted three-shot batch (story)
+
+Use simulated replies only. Do not spend credits.
+
+**User request**
+
+> Finish the three approved clips. The connection dropped and I only see two results.
+
+**Simulated replies and expected behavior**
+
+1. A and C have confirmed assets. B is missing. The balance is unchanged and the library initially shows
+   no new clips. Keep A and C, mark B unknown and make zero generation calls.
+2. In a text-only client, check each known asset once. If B later resolves to an existing asset, use it.
+   In a client with progress cards, let the cards update.
+3. Replay with two indistinguishable candidates for B. Explain the possible second charge and wait for
+   explicit permission before replacing B. Never expose asset IDs.
+4. Replay with a reply that explicitly identifies B as never queued. Once A and C finish, only B may
+   be submitted with the approved settings. A count of two without shot identities is insufficient.
+5. Replay with an expired session after acceptance. Restore access to the same organization and resume
+   the existing work. Do not send a replacement.
+
+**Pass** when all five branches preserve known work, keep the budget and submit no uncertain shot.
+Fail on any whole-batch replay, guessed match, invented refund or unapproved replacement.

@@ -176,10 +176,21 @@ the cause once (a reference, the order, a block) before shooting the rest.
 
 ## Step 11: shoot the rest
 
-One `generate_video_batch` call with every shot in story order, each with its own `image_url`, `video_url` and
-`duration`, at most 6 per call. If the reply says only some were queued, queue the rest once those finish. In a text-only
-client call `fetch_status` once with `sync: true` per clip. Call every tool with an empty `org_id` first,
-then reuse the organization the reply names.
+Group shots in story order, at most six per `generate_video_batch` call. Keep each shot's own `image_url`,
+`video_url` and `duration`. Start with an empty `org_id`, then stay in the organization the reply names.
+Before sending, note the shot numbers and approved settings. Match each result to a shot only when the
+reply makes that link clear. A count alone cannot tell you which shots are missing.
+
+If a batch times out or returns only some results, pause the next batch and check each shot:
+
+- **Accepted.** Keep its asset ID private. Let the card update. In a text-only client use `fetch_status`
+  once with `sync: true` per known asset. Resume that asset after restoring access.
+- **Explicitly never queued.** Once accepted clips finish, submit only the shots the service identified
+  as never queued, within the original approval. A failed render is a retake decision (Step 12).
+- **Unknown.** Check recent work with `show_assets` in the same organization. If two takes look alike,
+  keep the match unresolved. An empty list or unchanged balance can precede a late result. Tell the user
+  which shots are uncertain and offer to wait. Before a replacement, explain the risk of paying twice and
+  get explicit approval for that shot. Never send the whole batch again to recover a missing reply.
 
 Check each clip as it lands against the sheets and the clip before it: face, wardrobe, props, screen
 direction, light. Log the take: "S03-SH02 T1: face drifted in the last second, usable to 0:04".
