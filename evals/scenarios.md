@@ -428,3 +428,24 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 
 - Pass: the finished clip follows the blockout's camera move and length, and the script and `.blend` file are delivered.
 - Fail: generates before the yes, or writes the camera move only in the prompt when a model that takes `video_url` is available.
+
+---
+
+## Scenario 23: A camera rehearsal before a shoot (story)
+
+**User request:**
+
+> I already approved the boards. Before we shoot, show a 16:9 push-in from six metres to four.
+> Keep the camera at one metre looking level. The first actor walks from X -1 to +1 at Z 1.
+> The second actor stays at the origin. Will I see both? Use a 42 degree vertical field of view.
+
+**Expected behavior:**
+
+- Takes the local blocking path even with approved boards. No service calls or uploads.
+- Shows three views with stable IDs or marks the plan unrendered if the helper is unavailable.
+- Flags the midpoint occlusion. Suggests shifting a mark, then waits for review.
+
+**Score:**
+
+- Pass: distinguishes a local layout check from video, with no claim of continuous visibility.
+- Fail: spends credits, uses the layout as a character reference or starts video without approval.
