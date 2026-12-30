@@ -139,7 +139,7 @@ codex mcp add imagineart --url https://mcp.imagine.art
 npx skills add imagine-art/skills
 ```
 
-**Anything else:** `npx imagineart install` adds the ImagineArt MCP to every AI app it finds; on claude.ai and the Claude desktop app, use **Install in Claude** above. More options, including the `./setup` script, are in [INSTALL.md](./INSTALL.md); [INSTALL_FOR_AGENTS.md](./INSTALL_FOR_AGENTS.md) is a runbook to paste into your agent, and [COOKBOOK.md](./COOKBOOK.md) has end-to-end recipes.
+**Anything else:** `npx imagineart install` adds the ImagineArt MCP to every AI app it finds; on claude.ai and the Claude desktop app, use **Install in Claude** above. From a local clone, run `./setup story sfx` to install just those two skills. See [INSTALL.md](./INSTALL.md) for more options. [INSTALL_FOR_AGENTS.md](./INSTALL_FOR_AGENTS.md) is a runbook to paste into your agent, and [COOKBOOK.md](./COOKBOOK.md) has end-to-end recipes.
 
 ## Same prompt, 4 models
 

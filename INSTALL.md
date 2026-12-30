@@ -75,7 +75,9 @@ cd skills
 
 The script detects Claude Code, Cursor or Codex (override with `--host <agent>`), symlinks each skill into place and prints how to connect the MCP. Idempotent.
 
-On Windows (Git Bash), symlinks need Developer Mode. Without it, the script copies each skill instead, and running `./setup` again after `git pull` replaces the copies with the new version.
+By default, `./setup` installs every skill. To install only Story and sound effects, run `./setup story sfx`. Put options first, as in `./setup --host codex story sfx`. Run `./setup --help` for the available names. An unknown name stops setup before it changes the destination. Existing skills outside the selection stay in place.
+
+On Windows (Git Bash), symlinks need Developer Mode. Without it, the script copies each skill instead, and repeating the same setup command after `git pull` replaces the copies with the new version.
 
 ## Verify
 
@@ -92,5 +94,7 @@ The agent should call the ImagineArt `get_balance` tool, which spends no credits
 | `npx skills` | re-run `npx skills add imagine-art/skills` |
 | Claude Code marketplace | `/plugin update imagineart@imagine-art` |
 | Setup script | `cd skills && git pull && ./setup` |
+
+If you selected skills, repeat the same selection after pulling updates to avoid installing the rest.
 
 For a custom skills directory, run `./setup --host codex --target-dir <directory>`. The default Codex destination is `~/.agents/skills`.

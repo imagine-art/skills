@@ -199,6 +199,7 @@ jobs:
         run: |
           set -euo pipefail
           bash -n setup
+          bash scripts/test-setup.sh
           bash -n scripts/update-check.sh
 
       - name: Check the Antigravity bundle matches skills/

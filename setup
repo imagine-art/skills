@@ -30,6 +30,7 @@ echo "${BOLD}ImagineArt Skills setup — v$VERSION${RESET}"
 echo
 
 # ─── Parse flags ────────────────────────────────────────────
+SKILLS=(social-plan social ads-strategy ads-create brand-kit brand-visibility make-asset story short-drama animation blender sound explain sabre canvas app-icons hero-images game-sprites store-screenshots voiceover sfx video-loops)
 HOST_OVERRIDE=""
 TARGET_OVERRIDE=""
 # A missing or empty value, such as --host= or --target-dir "", stops the script.
@@ -62,7 +63,11 @@ while [ $# -gt 0 ]; do
       ;;
     --help|-h)
       cat <<EOF
-Usage: ./setup [options]
+Usage: ./setup [options] [skill ...]
+
+Install all skills by default, or name the ones to install.
+Example: ./setup --host codex story sfx
+Available skills: ${SKILLS[*]}
 
 Options:
   --host <agent>      Force install path for: claude, cursor, codex
@@ -76,13 +81,27 @@ EOF
       ;;
     # Stop on anything we do not know. Before, an unknown flag was only a warning and the
     # install went on, so a typo such as --hots cursor put the skills into another agent's folder.
-    *)
+    -*)
       err "Unknown option: $1"
       info "Run ./setup --help to see the options."
       exit 1
       ;;
+    *) break ;;
   esac
 done
+
+# Validate the entire selection before creating or updating the target.
+if [ "$#" -gt 0 ]; then
+  for name in "$@"; do
+    for skill in "${SKILLS[@]}"; do
+      if [ "$name" = "$skill" ]; then continue 2; fi
+    done
+    err "Unknown skill: $name"
+    info "Run ./setup --help to see available skills."
+    exit 1
+  done
+  SKILLS=("$@")
+fi
 
 # ─── Detect agent host ──────────────────────────────────────
 detect_host() {
@@ -116,8 +135,6 @@ case "$HOST" in
 esac
 
 [ -n "$TARGET_OVERRIDE" ] && TARGET_DIR="$TARGET_OVERRIDE"
-
-SKILLS=(social-plan social ads-strategy ads-create brand-kit brand-visibility make-asset story short-drama animation blender sound explain sabre canvas app-icons hero-images game-sprites store-screenshots voiceover sfx video-loops)
 
 ok "Detected host: $HOST"
 ok "Target install path: $TARGET_DIR/<skill-name>"
@@ -173,7 +190,7 @@ for skill in "${SKILLS[@]}"; do
 done
 if [ "$copied" -eq 1 ]; then
   warn "Symlinks aren't allowed here (on Windows, turn on Developer Mode), so skills were copied."
-  warn "After each git pull, run ./setup again to update the copies."
+  warn "After each git pull, repeat the same setup command to update the copies."
 fi
 echo
 
