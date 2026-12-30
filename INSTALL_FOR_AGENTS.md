@@ -7,8 +7,8 @@ You are an AI coding agent. The user asked you to install ImagineArt skills. Fol
 **Claude Code:** install the plugin, which connects the MCP, then ask the user to restart Claude Code:
 
 ```bash
-claude plugin marketplace add imagine-art/skills
-claude plugin install imagineart@imagine-art
+/plugin marketplace add imagine-art/skills
+/plugin install imagineart@imagine-art
 ```
 
 **Codex:**
