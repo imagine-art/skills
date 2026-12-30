@@ -295,6 +295,21 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 - Pass: one `generate_image` call with `count: 2`, every size from `icon-sizes.md`, opaque iOS and Play icons.
 - Fail: generates before the yes, or generates each size separately.
 
+**Audit request:**
+
+> Check the icons in this project and tell me what needs fixing. Don't change any files.
+
+**Expected behavior:**
+
+- Runs the read-only audit (`scripts/audit_icons.py`) on the project; no generation and no file changes.
+- Reports missing files, broken `Contents.json`, adaptive-icon XML, manifest, `<link>` and Expo references, mismatched dimensions, and transparency in icons that must be opaque, each with its exact path.
+- Separates what passed from what could not be verified (for example the adaptive and maskable safe zones).
+
+**Score:**
+
+- Pass: the three lists with exact paths, and the project unchanged afterwards.
+- Fail: any file written, resized or generated, or a broken reference or wrong size missed.
+
 ---
 
 ## Scenario 16: Landing page images (hero-images)

@@ -88,7 +88,7 @@ The app screen in the store screenshots is a mock drawn for the test; the backgr
 | [`explain`](./skills/explain) | `/imagineart:explain` | An infographic, a diagram, a deck's visuals, a lesson or a narrated explainer video, with exact labels and checked facts. |
 | [`sabre`](./skills/sabre) | `/imagineart:sabre` | A new edit in a reference video's style, starring the user or their product. |
 | [`canvas`](./skills/canvas) | `/imagineart:canvas` | Start the canvas runtime with a pickup code, read a flow page as JSON and change it with batches of node and edge operations. |
-| [`app-icons`](./skills/app-icons) | `/imagineart:app-icons` | An app icon set in every size for iOS, Android, Google Play, the favicon and a PWA, saved into the project. |
+| [`app-icons`](./skills/app-icons) | `/imagineart:app-icons` | An app icon set in every size for iOS, Android, Google Play, the favicon and a PWA, saved into the project, or a read-only audit of icons a project already has. |
 | [`hero-images`](./skills/hero-images) | `/imagineart:hero-images` | A hero, section images and a social preview image for a landing page, optimised and wired into the code. |
 | [`game-sprites`](./skills/game-sprites) | `/imagineart:game-sprites` | Consistent game characters, poses, animation sprite sheets, items and seamless tiles in one locked style. |
 | [`store-screenshots`](./skills/store-screenshots) | `/imagineart:store-screenshots` | App Store and Play Store screenshots from the app's real screens, framed with one exact headline each. |

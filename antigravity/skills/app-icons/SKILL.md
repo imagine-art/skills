@@ -2,7 +2,7 @@
 version: 0.3.0
 name: app-icons
 description: |
-  Make an app's icon set with ImagineArt: one master icon, then every size a project needs for iOS, Android (adaptive, themed and legacy), Google Play, the web favicon and a PWA manifest, saved into the project with clear names. Use when: "make an app icon", "icon set for my app", "favicon", "PWA icons", "adaptive icon", "replace the placeholder icon". NOT for: a brand logo or brand kit (use brand-kit or make-asset), store screenshots (use store-screenshots), in-app UI icons or game art (use game-sprites). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
+  Make an app's icon set with ImagineArt: one master icon, then every size a project needs for iOS, Android (adaptive, themed and legacy), Google Play, the web favicon and a PWA manifest, saved into the project with clear names. Use when: "make an app icon", "icon set for my app", "favicon", "PWA icons", "adaptive icon", "replace the placeholder icon", "check my icons", "audit the icon set". NOT for: a brand logo or brand kit (use brand-kit or make-asset), store screenshots (use store-screenshots), in-app UI icons or game art (use game-sprites). Skills named here that are not installed are not part of this plugin: say so instead of calling them.
 ---
 
 # App icons
@@ -22,6 +22,26 @@ If `generate_image` is not available in this conversation, tell the user to conn
 | A new icon from an idea, a name or a brand | New icon |
 | Their own logo turned into an app icon set | From a logo (the logo always wins over a generated mark) |
 | A missing size or platform added to an icon they already have | Resize only: no generation, skip to step 4 |
+| A check of the icons a project already has ("check my icons", "audit the icon set", "are my icons right?") | Audit: read-only, go to "Audit existing icons" |
+
+## Audit existing icons
+
+For "check the icons in this project and tell me what needs fixing", or any request to audit, verify or
+review icons that already exist. This job changes nothing: do not generate, resize, convert, rename or
+write any file, and do not update a manifest or `<link>` tag, even to fix what you find.
+
+1. Run the read-only audit in `references/icon-audit.md`:
+   `python3 <skill folder>/scripts/audit_icons.py <project folder>`. It needs no ImagineArt tools, so
+   do not stop if they are not connected. Without Python, run the same checks by hand as that file says.
+2. Look at the images listed under "Could not be verified" when you can, such as the adaptive
+   foreground and the maskable icon, and say whether the subject sits inside the safe zone.
+3. Reply with three short lists, each item with its exact path:
+   - **Needs fixing:** missing files, broken `Contents.json`, adaptive-icon XML, manifest, `<link>` or
+     Expo references, wrong sizes, and transparency in an icon that must be opaque;
+   - **Passed:** the checks that were fine, in one or two lines;
+   - **Could not be verified:** what was not checked and why.
+   If nothing needs fixing, say so. Offer to fix the listed problems only as a separate job (Resize
+   only, or a new icon), with its own plan and yes; never start it inside the audit.
 
 ## 1. Read the project, then ask only what is missing
 
