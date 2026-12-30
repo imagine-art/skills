@@ -26,6 +26,8 @@ def unsupported(where, what):
 
 def plan():
     wf = yaml.safe_load(WORKFLOW.read_text())
+    if not isinstance(wf, dict):
+        unsupported("the workflow", "a non-mapping root (expected a YAML mapping)")
     if extra := set(wf) - TOP_KEYS:
         unsupported("the workflow", sorted(map(str, extra)))
     steps = []
