@@ -25,7 +25,10 @@ def unsupported(where, what):
 
 
 def plan():
-    wf = yaml.safe_load(WORKFLOW.read_text())
+    try:
+        wf = yaml.safe_load(WORKFLOW.read_text())
+    except yaml.YAMLError as error:
+        unsupported("the workflow", f"malformed YAML ({error})")
     if extra := set(wf) - TOP_KEYS:
         unsupported("the workflow", sorted(map(str, extra)))
     steps = []
