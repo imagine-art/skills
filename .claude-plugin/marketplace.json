@@ -32,7 +32,8 @@
         "./skills/store-screenshots",
         "./skills/voiceover",
         "./skills/sfx",
-        "./skills/video-loops"
+        "./skills/video-loops",
+        "./skills/style-presets"
       ]
     }
   ]

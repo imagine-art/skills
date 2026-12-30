@@ -60,7 +60,7 @@ All skills route through the ImagineArt MCP tools. **Do not call the ImagineArt 
 - Plan first: every skill shows the plan and the asset count and generates only after a yes.
 - Progress: generation tools return at once with a progress card that updates itself; skills do not poll `fetch_status` in a loop.
 - Source of truth: the skill text mirrors the skill library the ImagineArt MCP serves (`get_skill_instructions`, `get_skill_file`). When the server's text changes, replace the files verbatim rather than editing them by hand.
-- Repo-owned skills: app-icons, hero-images, game-sprites, store-screenshots, voiceover, sfx and video-loops are written here, listed in `REPO_OWNED` in `scripts/sync-skills.py`, and never synced.
+- Repo-owned skills: app-icons, hero-images, game-sprites, store-screenshots, voiceover, sfx, video-loops and style-presets are written here, listed in `REPO_OWNED` in `scripts/sync-skills.py`, and never synced.
 
 ## The 300-line rule
 
@@ -81,7 +81,7 @@ Each skill folder is **independent**. No `../` parent-directory references. Ever
 A single repo-wide version must match every skill and plugin manifest:
 
 - `VERSION`: the source of truth.
-- `skills/*/SKILL.md`: `version:` in frontmatter (22 skills).
+- `skills/*/SKILL.md`: `version:` in frontmatter (23 skills).
 - `.claude-plugin/marketplace.json`: `plugins[0].version`.
 - `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json`: top-level `version`.
 
