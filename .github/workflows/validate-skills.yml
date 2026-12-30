@@ -201,6 +201,29 @@ jobs:
           bash -n setup
           bash -n scripts/update-check.sh
 
+      - name: Test which versions the update check offers
+        run: |
+          set -euo pipefail
+          tmp=$(mktemp -d)
+          offered() {  # local version, remote version
+            rm -rf "$tmp/state"
+            echo "$1" > "$tmp/VERSION"
+            echo "$2" > "$tmp/remote"
+            SKILL_DIR="$tmp" SKILLS_STATE="$tmp/state" REMOTE_URL="file://$tmp/remote" bash scripts/update-check.sh
+          }
+          expect() {
+            got=$(offered "$1" "$2")
+            [ "$got" = "$3" ] || { echo "::error::local $1, remote $2: expected '$3', got '$got'"; exit 1; }
+          }
+          expect 0.3.0 0.4.0 "UPGRADE_AVAILABLE 0.3.0 0.4.0"
+          expect 0.9.0 0.10.0 "UPGRADE_AVAILABLE 0.9.0 0.10.0"
+          expect 1.0 1.0.1 "UPGRADE_AVAILABLE 1.0 1.0.1"
+          expect 0.4.0 0.4.0 ""
+          expect 0.5.0 0.4.0 ""
+          expect 0.10.0 0.9.0 ""
+          expect 1.0.0 1.0 ""
+          echo "✓ Only newer versions are offered"
+
       - name: Check the Antigravity bundle matches skills/
         run: |
           set -euo pipefail
