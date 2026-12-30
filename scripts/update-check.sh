@@ -103,12 +103,13 @@ fi
 
 # ─── Step 4: fetch remote ─────────────────────────────────
 mkdir -p "$STATE_DIR"
-REMOTE="$(curl -sf --max-time 5 "$REMOTE_URL" 2>/dev/null | tr -d '[:space:]' || true)"
+if ! REMOTE="$(curl -sf --max-time 5 "$REMOTE_URL" 2>/dev/null | tr -d '[:space:]')"; then
+  exit 0 # transient transport failure is not evidence that we are up to date
+fi
 
 # Validate: looks like a semver. Reject HTML error pages.
-if ! echo "$REMOTE" | grep -qE '^[0-9]+\.[0-9.]+$'; then
-  echo "UP_TO_DATE $LOCAL" > "$CACHE_FILE"
-  exit 0
+if ! echo "$REMOTE" | grep -qE '^[0-9]+\.[0-9]+\.[0-9]+$'; then
+  exit 0 # malformed response: leave the cache untouched so the next check can retry
 fi
 
 if [ "$LOCAL" = "$REMOTE" ]; then
