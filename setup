@@ -31,6 +31,8 @@ echo
 
 # ─── Parse flags ────────────────────────────────────────────
 HOST_OVERRIDE=""
+NAMES=()
+UNINSTALL=0
 TARGET_OVERRIDE=""
 # A missing or empty value, such as --host= or --target-dir "", stops the script.
 # Without this check it would quietly use the default folder instead of the one asked for.
@@ -60,19 +62,35 @@ while [ $# -gt 0 ]; do
       [ -n "$TARGET_OVERRIDE" ] || { err "--target-dir requires a directory"; exit 1; }
       shift
       ;;
+    --uninstall)
+      UNINSTALL=1
+      shift
+      ;;
     --help|-h)
       cat <<EOF
 Usage: ./setup [options]
+       ./setup --uninstall [options] [skill ...]
 
 Options:
   --host <agent>      Force install path for: claude, cursor, codex
                       (auto-detected if omitted)
   --target-dir <dir>  Install links into this directory
+  --uninstall         Remove the named skills, or every skill this script installed if none
+                      are named. Anything it did not install is left alone.
   --help              Show this message
+
+Skills:
+$(cd "$REPO_DIR/skills" && printf '  %s\n' *)
 
 Idempotent: safe to run multiple times.
 EOF
       exit 0
+      ;;
+    # A word without a dash is a skill name. An empty one is kept, so that the check below rejects
+    # it: ./setup --uninstall "$UNSET" must not remove everything.
+    ""|[!-]*)
+      NAMES+=("$1")
+      shift
       ;;
     # Stop on anything we do not know. Before, an unknown flag was only a warning and the
     # install went on, so a typo such as --hots cursor put the skills into another agent's folder.
@@ -119,15 +137,93 @@ esac
 
 SKILLS=(social-plan social ads-strategy ads-create brand-kit brand-visibility make-asset story short-drama animation blender sound explain sabre canvas app-icons hero-images game-sprites store-screenshots voiceover sfx video-loops)
 
+# Marks a skill folder that setup copied instead of linking (see Step 1).
+COPY_MARKER=".imagineart-setup-copy"
+
+# True if setup made $TARGET_DIR/<name>: a copy with the marker, or a link to skills/<name> in a
+# clone of this repo. The clone is checked, not the linked folder, because a skill that was dropped
+# from the repo leaves a broken link behind.
+is_managed() {
+  local name="$1" link clone
+  local dst="$TARGET_DIR/$name"
+  case "$name" in ""|.|..|*/*) return 1 ;; esac
+  if [ -L "$dst" ]; then
+    link="$(readlink "$dst")"
+    clone="${link%/skills/"$name"}"
+    [ "$clone" != "$link" ] && [ "${link#/}" != "$link" ] || return 1
+    grep -qs '"name": "imagine-art"' "$clone/.claude-plugin/marketplace.json"
+  else
+    [ -f "$dst/$COPY_MARKER" ]
+  fi
+}
+
+if [ "$UNINSTALL" -eq 0 ] && [ "${#NAMES[@]}" -gt 0 ]; then
+  err "Unknown option: ${NAMES[0]}"
+  info "Skill names work only with --uninstall. Run ./setup --help to see the options."
+  exit 1
+fi
+
+# Named skills replace the full list. All names are checked before the target folder is touched.
+if [ "${#NAMES[@]}" -gt 0 ]; then
+  for name in "${NAMES[@]}"; do
+    known=0
+    for skill in "${SKILLS[@]}"; do
+      if [ "$skill" = "$name" ]; then known=1; fi
+    done
+    # A skill that was dropped from the list can still be installed, so it is accepted too.
+    if is_managed "$name"; then known=1; fi
+    if [ "$known" -eq 0 ]; then
+      err "Unknown skill: '$name'"
+      info "Skills: ${SKILLS[*]}"
+      exit 1
+    fi
+  done
+  SKILLS=("${NAMES[@]}")
+fi
+
 ok "Detected host: $HOST"
 ok "Target install path: $TARGET_DIR/<skill-name>"
 echo
+
+# ─── Uninstall ──────────────────────────────────────────────
+if [ "$UNINSTALL" -eq 1 ]; then
+  # With no names, look at everything in the folder, so that skills dropped from the list go too.
+  if [ "${#NAMES[@]}" -eq 0 ]; then
+    for dst in "$TARGET_DIR"/*; do
+      name="${dst##*/}"
+      case " ${SKILLS[*]} " in
+        *" $name "*) ;;
+        *) if is_managed "$name"; then SKILLS+=("$name"); fi ;;
+      esac
+    done
+  fi
+  removed=0
+  refused=0
+  for skill in "${SKILLS[@]}"; do
+    dst="$TARGET_DIR/$skill"
+    if is_managed "$skill"; then
+      # rm without -r on a link: only the link goes, never the folder it points to.
+      if [ -L "$dst" ]; then rm "$dst"; else rm -rf "$dst"; fi
+      ok "$skill removed"
+      removed=$((removed + 1))
+    elif [ -e "$dst" ] || [ -L "$dst" ]; then
+      warn "$dst was not installed by this script, so it was left alone. Delete it yourself if you do not need it."
+      refused=$((refused + 1))
+    elif [ "${#NAMES[@]}" -gt 0 ]; then
+      info "$skill is not installed"
+    fi
+  done
+  echo
+  info "Removed: $removed. Left alone: $refused."
+  # Leaving a folder alone is an error only when that skill was asked for by name.
+  if [ "$refused" -gt 0 ] && [ "${#NAMES[@]}" -gt 0 ]; then exit 1; fi
+  exit 0
+fi
 
 # ─── Step 1: Install skills ─────────────────────────────────
 # Windows only allows symlinks with Developer Mode on, and Git Bash's plain `ln -s` then copies
 # without saying so. A copy can't follow `git pull`, so copies made here carry this marker and
 # are replaced on every run.
-COPY_MARKER=".imagineart-setup-copy"
 copied=0
 
 # Symlinks src to dst, or copies it when symlinks aren't allowed. dst must not exist.

@@ -201,6 +201,9 @@ jobs:
           bash -n setup
           bash -n scripts/update-check.sh
 
+      - name: Test uninstalling skills with setup
+        run: bash scripts/test-setup-uninstall.sh
+
       - name: Check the Antigravity bundle matches skills/
         run: |
           set -euo pipefail

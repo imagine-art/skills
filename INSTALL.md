@@ -93,4 +93,15 @@ The agent should call the ImagineArt `get_balance` tool, which spends no credits
 | Claude Code marketplace | `/plugin update imagineart@imagine-art` |
 | Setup script | `cd skills && git pull && ./setup` |
 
+## Uninstalling
+
+For skills installed with the setup script:
+
+```bash
+./setup --uninstall social sound   # only these
+./setup --uninstall                # every skill the script installed
+```
+
+It removes only links and copies that the script made, including skills that have since left this repo, and lists each one. Any other folder with the same name is left alone. Use the same `--host` or `--target-dir` as when you installed. The ImagineArt MCP stays connected.
+
 For a custom skills directory, run `./setup --host codex --target-dir <directory>`. The default Codex destination is `~/.agents/skills`.
