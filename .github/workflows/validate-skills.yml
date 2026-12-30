@@ -201,6 +201,9 @@ jobs:
           bash -n setup
           bash -n scripts/update-check.sh
 
+      - name: Test which symlinks setup replaces
+        run: bash scripts/test-setup-symlinks.sh
+
       - name: Check the Antigravity bundle matches skills/
         run: |
           set -euo pipefail
