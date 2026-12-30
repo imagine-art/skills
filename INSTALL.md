@@ -33,8 +33,10 @@ The skills drive the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-ski
 | Agent | Command |
 |---|---|
 | Claude Code | `claude mcp add --transport http imagineart https://mcp.imagine.art`, then `/mcp` to sign in (the plugin in Option 3 does this for you) |
-| Codex | `codex mcp add imagineart --url https://mcp.imagine.art` |
+| Codex | `npx -y imagineart install codex`, which opens your browser to sign in (needs Node.js 20 or newer) |
 | Cursor | add `"imagineart": { "type": "http", "url": "https://mcp.imagine.art" }` under `mcpServers` in `~/.cursor/mcp.json` |
+
+Adding the server to Codex by URL (`codex mcp add ... --url`) doesn't work yet: Codex stops with "OAuth authorization endpoint origin does not match the authorization server origin". If you already tried it, run `codex mcp remove imagineart`, then the command above.
 
 `voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `sabre` also uses `ffmpeg` locally when it can, `canvas` needs Node 22 or newer, and `blender` needs Blender or Python with `uv`, plus `ffmpeg`.
 

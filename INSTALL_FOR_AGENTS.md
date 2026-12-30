@@ -11,11 +11,13 @@ claude plugin marketplace add imagine-art/skills
 claude plugin install imagineart@imagine-art
 ```
 
-**Codex:**
+**Codex:** tell the user their browser will open to sign in to ImagineArt, then run this and wait for it to finish:
 
 ```bash
-codex mcp add imagineart --url https://mcp.imagine.art
+npx -y imagineart install codex
 ```
+
+Do not use `codex mcp add` with the server URL: Codex refuses the sign-in. If `codex mcp list` shows an `imagineart` entry with that URL, remove it with `codex mcp remove imagineart`. Codex loads the ImagineArt tools when it restarts, so finish Step 3, then ask the user to restart Codex before Step 4.
 
 **Cursor:** add this server to `~/.cursor/mcp.json`, keeping any servers already there:
 
@@ -32,6 +34,8 @@ codex mcp add imagineart --url https://mcp.imagine.art
 
 ## Step 2: Sign in
 
+Skip this step in Codex: the user signed in during Step 1.
+
 Ask the user to sign in to ImagineArt when the agent first connects to the server (in Claude Code, `/mcp`). Wait for them to confirm.
 
 ## Step 3: Install the skills
@@ -47,7 +51,7 @@ npx skills add imagine-art/skills
 Call the ImagineArt `get_balance` tool. It spends no credits. Expect the account's credit balance.
 
 If anything fails:
-- Not signed in, or the session expired: repeat Step 2.
+- Not signed in, or the session expired: repeat Step 2 (in Codex, Step 1).
 - The ImagineArt tools are missing: repeat Step 1 and restart the agent.
 - Network error: the user's connectivity.
 
