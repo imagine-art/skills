@@ -44,8 +44,11 @@ class ValidateChecksTest(unittest.TestCase):
     def test_unsupported_configuration_is_rejected(self):
         self.write_workflow("      - run: echo ready\n        working-directory: scripts\n")
 
-        with self.assertRaisesRegex(SystemExit, "working-directory"):
-            runner.plan()
+        with patch.object(runner.subprocess, "run") as run:
+            with self.assertRaisesRegex(SystemExit, "working-directory"):
+                runner.main()
+
+        run.assert_not_called()
 
     def test_python_version_mismatch_stops_before_running_checks(self):
         self.write_workflow(
