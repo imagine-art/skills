@@ -129,6 +129,7 @@ echo
 # are replaced on every run.
 COPY_MARKER=".imagineart-setup-copy"
 copied=0
+left_alone=()
 
 # Symlinks src to dst, or copies it when symlinks aren't allowed. dst must not exist.
 install_skill() {
@@ -167,6 +168,7 @@ for skill in "${SKILLS[@]}"; do
     install_skill "$skill" "$src" "$dst"
   elif [ -e "$dst" ]; then
     warn "$dst exists but is not a symlink to $src — leaving alone. Delete it and run ./setup again to install this skill."
+    left_alone+=("$skill")
   else
     install_skill "$skill" "$src" "$dst"
   fi
@@ -181,7 +183,14 @@ echo
 info "Verifying install…"
 fail=0
 for skill in "${SKILLS[@]}"; do
-  if [ -f "$TARGET_DIR/$skill/SKILL.md" ]; then
+  skipped=0
+  for left in "${left_alone[@]+"${left_alone[@]}"}"; do
+    [ "$left" = "$skill" ] && skipped=1
+  done
+  if [ "$skipped" -eq 1 ]; then
+    err "$skill not installed — existing folder was left alone"
+    fail=1
+  elif [ -f "$TARGET_DIR/$skill/SKILL.md" ]; then
     ok "$skill present"
   else
     err "$skill missing at $TARGET_DIR/$skill/SKILL.md"
