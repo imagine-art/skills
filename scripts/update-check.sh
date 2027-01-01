@@ -8,6 +8,7 @@
 # Usage:
 #   ./scripts/update-check.sh           # quiet check
 #   ./scripts/update-check.sh --force   # bust cache and snooze
+#   ./scripts/update-check.sh --json    # one line for scripts: {"state":…,"local":…,"remote":…}
 #
 # Env overrides (testing):
 #   SKILL_DIR        — override repo root
@@ -23,10 +24,31 @@ SNOOZE_FILE="$STATE_DIR/update-snoozed"
 VERSION_FILE="$SKILL_DIR/VERSION"
 REMOTE_URL="${REMOTE_URL:-https://raw.githubusercontent.com/imagine-art/skills/main/VERSION}"
 
-# ─── Force flag ───────────────────────────────────────────
-if [ "${1:-}" = "--force" ]; then
-  rm -f "$CACHE_FILE" "$SNOOZE_FILE"
-fi
+# ─── Flags ────────────────────────────────────────────────
+# --json turns the one line this prints into JSON for scripts and CI. The cache stays plain text.
+JSON=""
+for arg in "$@"; do
+  case "$arg" in
+    --force) rm -f "$CACHE_FILE" "$SNOOZE_FILE" ;;
+    --json)  JSON=1 ;;
+  esac
+done
+
+# The one line the caller reads, in the shape the caller asked for.
+PRINTED=""
+out() { # <STATE> <old> <new>
+  PRINTED=1
+  if [ -n "$JSON" ]; then
+    printf '{"state":"%s","local":"%s","remote":"%s"}\n' "$1" "$2" "$3"
+  else
+    printf '%s %s %s\n' "$1" "$2" "$3"
+  fi
+}
+
+# Plain mode stays silent when there is nothing to do. JSON mode says so, unless a line is already out.
+up_to_date() {
+  if [ -n "$JSON" ] && [ -z "$PRINTED" ]; then out UP_TO_DATE "$LOCAL" "$LOCAL"; fi
+}
 
 # ─── Disabled? ────────────────────────────────────────────
 if [ -f "$STATE_DIR/update-check-disabled" ]; then
@@ -69,7 +91,7 @@ LOCAL="$(tr -d '[:space:]' < "$VERSION_FILE")"
 if [ -f "$MARKER_FILE" ]; then
   OLD="$(tr -d '[:space:]' < "$MARKER_FILE")"
   rm -f "$MARKER_FILE" "$SNOOZE_FILE"
-  [ -n "$OLD" ] && echo "JUST_UPGRADED $OLD $LOCAL"
+  [ -n "$OLD" ] && out JUST_UPGRADED "$OLD" "$LOCAL"
 fi
 
 # ─── Step 3: cache freshness ──────────────────────────────
@@ -86,14 +108,14 @@ if [ -f "$CACHE_FILE" ]; then
     case "$CACHED" in
       UP_TO_DATE*)
         CV="$(echo "$CACHED" | awk '{print $2}')"
-        [ "$CV" = "$LOCAL" ] && exit 0
+        if [ "$CV" = "$LOCAL" ]; then up_to_date; exit 0; fi
         ;;
       UPGRADE_AVAILABLE*)
         CO="$(echo "$CACHED" | awk '{print $2}')"
         if [ "$CO" = "$LOCAL" ]; then
           CN="$(echo "$CACHED" | awk '{print $3}')"
           check_snooze "$CN" && exit 0
-          echo "$CACHED"
+          out UPGRADE_AVAILABLE "$CO" "$CN"
           exit 0
         fi
         ;;
@@ -108,14 +130,16 @@ REMOTE="$(curl -sf --max-time 5 "$REMOTE_URL" 2>/dev/null | tr -d '[:space:]' ||
 # Validate: looks like a semver. Reject HTML error pages.
 if ! echo "$REMOTE" | grep -qE '^[0-9]+\.[0-9.]+$'; then
   echo "UP_TO_DATE $LOCAL" > "$CACHE_FILE"
+  up_to_date
   exit 0
 fi
 
 if [ "$LOCAL" = "$REMOTE" ]; then
   echo "UP_TO_DATE $LOCAL" > "$CACHE_FILE"
+  up_to_date
   exit 0
 fi
 
 echo "UPGRADE_AVAILABLE $LOCAL $REMOTE" > "$CACHE_FILE"
 check_snooze "$REMOTE" && exit 0
-echo "UPGRADE_AVAILABLE $LOCAL $REMOTE"
+out UPGRADE_AVAILABLE "$LOCAL" "$REMOTE"
