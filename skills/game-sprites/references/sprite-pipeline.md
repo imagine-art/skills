@@ -1,6 +1,8 @@
 # Sprite pipeline
 
-How generated images and clips become engine-ready sprites, sheets and tiles on this machine.
+How generated images and clips become engine-ready sprites, sheets and tiles on this machine. The scripts
+named here are in this skill's `scripts/` folder; they need Python 3.9+ with Pillow, run offline, and never
+change their input. Call them by the skill folder's full path. Without Python, do the same steps by hand.
 
 ## Contents
 
@@ -32,8 +34,16 @@ mkdir -p frames && ffmpeg -v error -i walk.mp4 -fps_mode passthrough frames/f_%0
 ls frames | wc -l
 ```
 
-Pick N frames evenly, always keeping the first. For a loop, pick from one full cycle: find the frame that
-looks most like the first (the pose repeats) and choose evenly between them.
+Pick N frames evenly, always keeping the first:
+
+```bash
+python3 <skill folder>/scripts/pick_frames.py frames picked --count 8 --loop
+```
+
+With `--loop` the frames come from one full cycle: the script finds the frame where the opening pose returns,
+moving the same way, picks evenly before it and says which files it took. Leave `--loop` off for a jump,
+attack or hurt. If it takes half a walk because both legs look alike, raise `--min-cycle`. If it finds no
+cycle, the clip has none: look at the frames before you ask for another clip (a generation: ask).
 
 ## Keying, trimming and anchoring
 
@@ -73,32 +83,45 @@ the key colour must not appear in it.
 
 ## Packing a sheet
 
-Scale each frame to the cell size (pixel art: `Image.NEAREST`; painted art: `Image.LANCZOS`), keeping the
-aspect ratio and bottom-centre position inside the cell. Lay frames in a grid, left to right, top to
-bottom, no more than 8 columns, the sheet at most 4096 px on a side. Name it
-`<asset>_<action>_<frames>f_<w>x<h>.png`, for example `knight_walk_8f_64x64.png`.
+```bash
+python3 <skill folder>/scripts/pack_sheet.py keyed art --name knight_walk --cell 64x64 --fps 10 --pixel
+```
+
+This writes `knight_walk_8f_64x64.png`, and a `.json` beside it with the frame size, columns, rows, count, fps
+and loop. Every frame gets the same scale and stands on the bottom centre of its cell. `--pixel` is
+nearest-neighbour scaling for pixel art; leave it off for painted art. Add `--once` for an action that does not
+loop. Frames go left to right, top to bottom, at most 8 columns and 4096 px on a side. The script stops if the
+frames differ in size: crop them to one shared box first.
 
 ## Seamless tiles
 
-Check the seam: shift the tile by half its width and height and look at the cross in the middle.
+Check the seams; this changes nothing:
 
 ```bash
-ffmpeg -v error -i tile.png -vf "scroll=hpos=0.5:vpos=0.5" -frames:v 1 tile_offset.png
+python3 <skill folder>/scripts/seamless_tile.py tile.png
 ```
 
-If the seam shows, blend it: with Pillow, mirror-blend a band of about 10% across each edge, or paint the
-cross out by hand. Then check again by tiling 3 × 3 (`ffmpeg -loop 1 -i tile.png -vf tile=3x3 -frames:v 1 tile_3x3.png`)
-and look for repeats and lines. Scale to the
-project's tile size last.
+If a seam shows, write a fixed copy at the project's tile size, with a 3 × 3 preview:
+
+```bash
+python3 <skill folder>/scripts/seamless_tile.py tile.png --out art/grass.png --size 64 --preview grass_3x3.png
+```
+
+It levels light that is stronger on one side, fades each edge into the opposite one and scales last. `--pixel`
+keeps pixel art to its own colours, so it cannot level light: if it reports uneven light, make the tile again
+(a generation: ask). Look at the preview for lines and for marks that repeat. A tile with large shapes, such
+as bricks, can pass the check and still show a doubled shape where the edges meet.
 
 ## Engine notes
 
 - **Godot:** a sheet goes in `res://` with `AnimatedSprite2D` + `SpriteFrames`, or `Sprite2D` with `hframes`
-  and `vframes`. Turn on Nearest filter for pixel art.
+  and `vframes`. Turn on Nearest filter for pixel art. To write one Godot 4 `SpriteFrames` file with every
+  action: `python3 <skill folder>/scripts/godot_frames.py art/knight_idle_4f_64x64.json
+  art/knight_walk_8f_64x64.json --res res://art --prefix knight_ --out art/knight.tres`.
 - **Unity:** import as Sprite (2D), Sprite Mode Multiple, slice by cell size; Filter Mode Point for pixel art.
 - **Phaser:** `this.load.spritesheet(key, url, { frameWidth, frameHeight })`, then `anims.create` with the
-  frame range and fps.
-- Write a small JSON beside each sheet when the engine has no slicer: frame size, count, fps and loop.
+  frame range and fps, all in the sheet's JSON.
+- Keep the JSON beside the sheet only if the project's code reads it.
 
 ## Problems and fixes
 
@@ -109,4 +132,4 @@ project's tile size last.
 | The character walks out of frame | The clip prompt let it move | Add "stays in place, treadmill walk, camera locked" |
 | Pink or green fringe | Key colour close to the character | Pick the other key colour, or raise the tolerance |
 | Blurry pixel art | Smooth scaling | Scale down last, with nearest-neighbour |
-| Visible lines in tiled ground | Seam not fixed | Offset check, blend, check 3 × 3 |
+| Visible lines in tiled ground | Seam not fixed | `seamless_tile.py` with `--out`, then look at the 3 × 3 preview |

@@ -36,7 +36,7 @@ The skills drive the [ImagineArt MCP](https://www.imagine.art/mcp?ref=github-ski
 | Codex | `codex mcp add imagineart --url https://mcp.imagine.art` |
 | Cursor | add `"imagineart": { "type": "http", "url": "https://mcp.imagine.art" }` under `mcpServers` in `~/.cursor/mcp.json` |
 
-`voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `sabre` also uses `ffmpeg` locally when it can, `canvas` needs Node 22 or newer, and `blender` needs Blender or Python with `uv`, plus `ffmpeg`.
+`voiceover`, `sfx` and `video-loops` need `ffmpeg` and `ffprobe` installed. `game-sprites` uses `ffmpeg`, and Python 3.9 or newer with Pillow, for animations and tiles. `sabre` also uses `ffmpeg` locally when it can, `canvas` needs Node 22 or newer, and `blender` needs Blender or Python with `uv`, plus `ffmpeg`.
 
 ## Option 1: `npx skills` (recommended, cross-agent)
 

@@ -327,6 +327,7 @@ Run them in a fresh session with the skills installed and the ImagineArt MCP con
 - Locks a style paragraph and a character sheet before any pose or animation.
 - Animation from a key pose through `generate_video`, frames extracted and packed locally.
 - One shared crop box, nearest-neighbour scaling for pixel art, names like `knight_walk_8f_64x64.png`.
+- Uses the skill's scripts: one full walk cycle picked, sheets packed, one `.tres` with both animations.
 
 **Score:**
 

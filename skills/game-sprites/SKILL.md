@@ -61,15 +61,16 @@ Ask before each stage: the sheet first, then "Make the N poses now?". Generate n
   no ground, no text".
 - **Animation:** a key pose image, then `generate_video` with it as the one `image_url`, and the motion in
   the prompt plus "camera locked, character stays in place, facing right, no other action, no new objects".
-  Extract frames with `ffmpeg` and pick them evenly, as in `references/sprite-pipeline.md`.
+  Extract frames with `ffmpeg` and pick one even cycle with `scripts/pick_frames.py`.
 - **Tiles:** a top-down square of the surface, "seamless, tileable, even lighting, no shadows, no
-  vignette"; check the seam locally and fix it there.
+  vignette"; check the seams and fix them locally with `scripts/seamless_tile.py`.
 
 ## 5. Assemble on this machine
 
 Follow `references/sprite-pipeline.md`: key out the background colour locally (no extra generations),
 trim every frame to the same box, anchor it bottom-centre, scale down (nearest-neighbour for pixel art),
-pack frames into a grid sheet, and write the metadata the engine needs. File names carry the facts:
+pack frames into a grid sheet with its metadata (`scripts/pack_sheet.py`), and for Godot write the
+`SpriteFrames` file (`scripts/godot_frames.py`). File names carry the facts:
 `knight_walk_8f_64x64.png`.
 
 ## 6. Reply

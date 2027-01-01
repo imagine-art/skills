@@ -211,3 +211,8 @@ jobs:
             diff -r "$skill_dir" "skills/$name" > /dev/null || { echo "::error::antigravity/skills/$name differs from skills/$name; copy it over"; exit 1; }
           done
           echo "✓ Antigravity bundle matches skills/"
+
+      - name: Test the game-sprites scripts
+        run: |
+          pip install pillow --quiet
+          python3 scripts/test_game_sprites.py
