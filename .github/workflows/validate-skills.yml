@@ -104,7 +104,7 @@ jobs:
             fi
           done
 
-          for f in .claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json; do
+          for f in .claude-plugin/plugin.json .codex-plugin/plugin.json .cursor-plugin/plugin.json antigravity/plugin.json; do
             v=$(python3 -c "import json; print(json.load(open('$f'))['version'])")
             if [ "$v" != "$ROOT_VERSION" ]; then
               echo "::error file=$f::version $v != VERSION $ROOT_VERSION"
@@ -121,19 +121,32 @@ jobs:
 
           [ "$fail" -eq 0 ] && echo "✓ all version locations match $ROOT_VERSION"
 
-      - name: Validate marketplace.json lists every skill folder
+      - name: Validate marketplace.json and setup list every skill folder
         run: |
           set -euo pipefail
-          fail=0
-          listed=$(python3 -c "import json; print(' '.join(s.removeprefix('./skills/').rstrip('/') for s in json.load(open('.claude-plugin/marketplace.json'))['plugins'][0]['skills']))")
-          for skill_dir in skills/*/; do
-            skill_name="$(basename "$skill_dir")"
-            if ! echo " $listed " | grep -q " $skill_name "; then
-              echo "::error::skill folder '$skill_name' is not listed in .claude-plugin/marketplace.json"
-              fail=1
-            fi
-          done
-          [ "$fail" -eq 0 ] && echo "✓ marketplace.json includes every skill folder"
+          python3 - <<'PY'
+          import collections, json, pathlib, re, sys
+          folders = {p.name for p in pathlib.Path("skills").iterdir() if p.is_dir()}
+          market = json.loads(pathlib.Path(".claude-plugin/marketplace.json").read_text())["plugins"][0]["skills"]
+          array = re.search(r"^SKILLS=\(([^)]*)\)", pathlib.Path("setup").read_text(), re.MULTILINE)
+          if not array:
+              sys.exit("::error file=setup::the SKILLS=(...) list was not found")
+          lists = {
+              ".claude-plugin/marketplace.json": [s.removeprefix("./skills/").rstrip("/") for s in market],
+              "setup": array.group(1).split(),
+          }
+          fail = False
+          for file, names in lists.items():
+              problems = [f"skill folder '{n}' is not listed" for n in sorted(folders - set(names))]
+              problems += [f"'{n}' is listed but skills/{n} does not exist" for n in sorted(set(names) - folders)]
+              problems += [f"'{n}' is listed {c} times" for n, c in collections.Counter(names).items() if c > 1]
+              for problem in problems:
+                  print(f"::error file={file}::{problem}")
+                  fail = True
+          if fail:
+              sys.exit(1)
+          print("✓ marketplace.json and setup list every skill folder once")
+          PY
 
       - name: Validate references resolve and no orphans
         run: |
