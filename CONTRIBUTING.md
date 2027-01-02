@@ -48,10 +48,10 @@ Follow [Conventional Commits](https://www.conventionalcommits.org/) so future re
 Before merging, confirm:
 
 1. **Frontmatter is valid.** YAML parses. `name` matches the directory exactly. `version` is set. `description` includes Use-when triggers and a NOT-for boundary, in at most 1,024 characters.
-2. **Versions are in sync.** `VERSION`, every `skills/*/SKILL.md` `version:` field, `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json` and `.cursor-plugin/plugin.json` all match.
+2. **Versions are in sync.** `VERSION`, every `skills/*/SKILL.md` `version:` field, `.claude-plugin/marketplace.json`, `.claude-plugin/plugin.json`, `.codex-plugin/plugin.json`, `.cursor-plugin/plugin.json` and `antigravity/plugin.json` all match.
 3. **All references resolve.** Every `references/X.md` mentioned in `SKILL.md` or in another reference file exists in the same skill's bundle. No `../` parent-directory references: each skill must install standalone.
 4. **No orphan reference files.** Every file in `skills/<name>/references/` is reachable from that skill's `SKILL.md`, directly or through another reference file.
-5. **`marketplace.json` is up to date.** If you added or renamed a skill folder, update the `skills` array in `.claude-plugin/marketplace.json`.
+5. **`marketplace.json` and `setup` are up to date.** If you added, renamed or removed a skill folder, update the `skills` array in `.claude-plugin/marketplace.json` and `SKILLS` in `setup`.
 6. **MCP config in sync.** `.mcp.json` (Claude Code, Codex) and `mcp.json` (Cursor) are identical.
 7. **User-protecting rules unchanged or stricter.** Don't loosen rules like "plan first, spend second", "never invent proof", "nothing is published" or "real people only with consent" without an explicit reason in the PR description.
 8. **Tool names are real.** Every ImagineArt tool a skill names (`generate_image`, `create_ad`, ...) must exist on the ImagineArt MCP today.
